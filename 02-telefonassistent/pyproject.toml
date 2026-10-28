@@ -1,0 +1,20 @@
+[project]
+name = "telefonassistent"
+version = "0.1.0"
+description = "KI-Telefonassistent für eine Zahnarztpraxis: Termine per Werkzeugaufruf, mit Evaluation per simuliertem Anrufer"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.3",
+    "pydantic>=2.10",
+    "streamlit>=1.40",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
