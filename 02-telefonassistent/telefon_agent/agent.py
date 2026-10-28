@@ -18,6 +18,16 @@ MAX_WERKZEUGRUNDEN = 6
 _MIT_FALLBACK = {"claude-opus-5-5", "claude-sonnet-5-5"}
 
 
+def neuer_client() -> anthropic.Anthropic:
+    """API-Client. Liest ANTHROPIC_API_KEY, ersatzweise PORTFOLIO_API_KEY.
+
+    Manche Umgebungen (z. B. Claude Code in der Cloud) reichen ANTHROPIC_API_KEY
+    nicht durch, dort lässt sich der Schlüssel unter dem zweiten Namen setzen.
+    """
+    schluessel = os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("PORTFOLIO_API_KEY")
+    return anthropic.Anthropic(api_key=schluessel)
+
+
 class GespraechFehler(Exception):
     """Der Assistent kann nicht sinnvoll weitermachen. Anruf geht an einen Menschen."""
 
@@ -45,7 +55,7 @@ class Gespraech:
     antwortzeiten: list[float] = field(default_factory=list)
 
     def __post_init__(self):
-        self.client = self.client or anthropic.Anthropic()
+        self.client = self.client or neuer_client()
         self._werkzeuge = werkzeuge.definitionen()
 
     def begruessen(self) -> str:

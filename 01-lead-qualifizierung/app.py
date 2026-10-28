@@ -48,7 +48,7 @@ with links:
                 st.error("Der API-Schlüssel ist ungültig.")
             except TypeError as e:
                 # Das SDK meldet fehlende Zugangsdaten erst beim Aufruf, als TypeError.
-                st.error(f"Keine Zugangsdaten für die Claude API gefunden. ANTHROPIC_API_KEY setzen. ({e})")
+                st.error(f"Keine Zugangsdaten für die Claude API gefunden. ANTHROPIC_API_KEY oder PORTFOLIO_API_KEY setzen. ({e})")
             except anthropic.APIError as e:
                 st.error(f"API-Fehler: {e}")
 

@@ -14,7 +14,7 @@ from pathlib import Path
 import anthropic
 
 from telefon_agent import Gespraech, GespraechFehler, Kalender
-from telefon_agent.agent import EFFORT, MODELL
+from telefon_agent.agent import EFFORT, MODELL, neuer_client
 
 from .pruefen import bericht, lade_szenarien, pruefe
 from .simulator import Anrufer
@@ -36,7 +36,7 @@ def main() -> None:
     szenarien = lade_szenarien()
     if args.nur:
         szenarien = [s for s in szenarien if s["id"] in args.nur]
-    client = anthropic.Anthropic()
+    client = neuer_client()
 
     def lauf(s: dict) -> dict:
         kalender = Kalender(JETZT)

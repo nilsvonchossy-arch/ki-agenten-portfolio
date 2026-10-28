@@ -84,6 +84,9 @@ uv run streamlit run app.py                # Posteingang im Browser
 uv run pytest                              # Tests, ohne API und ohne Kosten
 ```
 
+In Claude Code in der Cloud wird `ANTHROPIC_API_KEY` nicht an die Sitzung weitergereicht. Dort den Schlüssel als `PORTFOLIO_API_KEY` in den Umgebungseinstellungen eintragen; der Code liest beide Namen.
+
+
 Modell und Effort lassen sich in der Oberfläche oder per `LEAD_MODELL` und `LEAD_EFFORT` einstellen.
 
 ## Aufbau
