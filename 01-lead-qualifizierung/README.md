@@ -58,11 +58,11 @@ Der Bericht landet in `ergebnisse/`: Trefferquote je Feld, komplett richtige Fä
 
 ### Ergebnisse
 
-> **Noch nicht gemessen.** Die Tabelle fülle ich, sobald die Läufe mit echtem API-Schlüssel gemacht sind.
+> Stand 28.10.2026, 40 Testfälle. Sonnet und Haiku sind noch nicht gemessen. Vollständiger Bericht: [`ergebnisse/2026-10-28_2103_claude-opus-5-5_medium.md`](ergebnisse/2026-10-28_2103_claude-opus-5-5_medium.md)
 
 | Modell | effort | komplett richtig | Kategorie | Lead-Klasse | Eskalation | Kosten / 1.000 Anfragen | Dauer (Median) |
 |---|---|---|---|---|---|---|---|
-| claude-opus-5-5 | medium | – | – | – | – | – | – |
+| claude-opus-5-5 | medium | 40/40 (100 %) | 40/40 | 16/16 | 40/40 | 13,62 $ | 5,0 s |
 | claude-sonnet-5-5 | medium | – | – | – | – | – | – |
 | claude-haiku-5-5 | low | – | – | – | – | – | – |
 

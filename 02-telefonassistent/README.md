@@ -79,11 +79,11 @@ Der Bericht in `ergebnisse/` enthält Bestehensquote, Kosten pro Anruf, Antwortz
 
 ### Ergebnisse
 
-> **Noch nicht gemessen.** Die Tabelle fülle ich, sobald die Läufe mit echtem API-Schlüssel gemacht sind.
+> Stand 28.10.2026, 15 Szenarien, simulierter Anrufer: claude-haiku-5-5. Sonnet und Haiku als Assistent sind noch nicht gemessen. Vollständiger Bericht mit allen Verläufen: [`ergebnisse/2026-10-28_2105_claude-opus-5-5_low.md`](ergebnisse/2026-10-28_2105_claude-opus-5-5_low.md)
 
 | Modell | effort | bestanden | Kosten / 1.000 Anrufe | Antwortzeit (Median) |
 |---|---|---|---|---|
-| claude-opus-5-5 | low | – | – | – |
+| claude-opus-5-5 | low | 15/15 (100 %) | 35,30 $ | 1,8 s |
 | claude-sonnet-5-5 | low | – | – | – |
 | claude-haiku-5-5 | low | – | – | – |
 

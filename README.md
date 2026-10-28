@@ -4,8 +4,8 @@ Praxisprojekte mit der Claude API für typische Abläufe in kleinen und mittlere
 
 | # | Projekt | Kern | Stand |
 |---|---|---|---|
-| 01 | [Lead-Qualifizierung](01-lead-qualifizierung/) | Anfragen einordnen, Angaben herausziehen, Leads bewerten, Antwort vorbereiten, Mensch gibt frei | Prototyp fertig, Evaluation offen |
-| 02 | [KI-Telefonassistent](02-telefonassistent/) | Gespräch über mehrere Runden, Termine per Werkzeugaufruf suchen, buchen und absagen, Notfälle und medizinische Fragen an Menschen | Prototyp (Text) fertig, Evaluation und Sprache offen |
+| 01 | [Lead-Qualifizierung](01-lead-qualifizierung/) | Anfragen einordnen, Angaben herausziehen, Leads bewerten, Antwort vorbereiten, Mensch gibt frei | Prototyp fertig, Evaluation mit Opus 5.5: 40/40 |
+| 02 | [KI-Telefonassistent](02-telefonassistent/) | Gespräch über mehrere Runden, Termine per Werkzeugaufruf suchen, buchen und absagen, Notfälle und medizinische Fragen an Menschen | Prototyp (Text) fertig, Evaluation mit Opus 5.5: 15/15, Sprache offen |
 | 03 | Kunden-Onboarding | Dokumente einsammeln und auslesen, fehlende Angaben nachfordern, Kickoff vorschlagen | geplant |
 
 ## Grundsätze
