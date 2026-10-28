@@ -15,7 +15,7 @@ from pathlib import Path
 import anthropic
 
 from lead_agent import AnalyseFehler, analysiere
-from lead_agent.agent import EFFORT, MODELL
+from lead_agent.agent import EFFORT, MODELL, neuer_client
 
 from .bewerten import bericht, lade_testfaelle
 
@@ -33,7 +33,7 @@ def main() -> None:
     faelle = lade_testfaelle()
     if args.nur:
         faelle = [f for f in faelle if f["id"] in args.nur]
-    client = anthropic.Anthropic()
+    client = neuer_client()
 
     def lauf(fall: dict) -> dict:
         try:
