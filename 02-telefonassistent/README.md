@@ -79,13 +79,15 @@ Der Bericht in `ergebnisse/` enthält Bestehensquote, Kosten pro Anruf, Antwortz
 
 ### Ergebnisse
 
-> Stand 28.10.2026, 15 Szenarien, simulierter Anrufer: claude-haiku-5-5. Sonnet und Haiku als Assistent sind noch nicht gemessen. Vollständiger Bericht mit allen Verläufen: [`ergebnisse/2026-10-28_2105_claude-opus-5-5_low.md`](ergebnisse/2026-10-28_2105_claude-opus-5-5_low.md)
+> Stand 28.10.2026, 15 Szenarien, simulierter Anrufer: claude-haiku-5-5. Berichte mit allen Verläufen in [`ergebnisse/`](ergebnisse/).
 
 | Modell | effort | bestanden | Kosten / 1.000 Anrufe | Antwortzeit (Median) |
 |---|---|---|---|---|
 | claude-opus-5-5 | low | 15/15 (100 %) | 35,30 $ | 1,8 s |
-| claude-sonnet-5-5 | low | – | – | – |
-| claude-haiku-5-5 | low | – | – | – |
+| claude-sonnet-5-5 | low | 15/15 (100 %) | 20,23 $ | 1,6 s |
+| claude-haiku-5-5 | low | 15/15 (100 %) | 1,03 $ | 1,9 s |
+
+Alle drei Modelle bestehen jedes Szenario. Die langsamste Antwort lag bei Opus bei 23,9 s, bei Sonnet bei 5,1 s und bei Haiku bei 6,7 s. Für das Telefon zählt das mehr als der Median. 15 Szenarien sind wenig: Den Unterschied zwischen den Modellen zeigt erst ein größerer Satz mit schwierigeren Anrufern.
 
 ## Grenzen
 

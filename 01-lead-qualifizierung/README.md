@@ -58,13 +58,15 @@ Der Bericht landet in `ergebnisse/`: Trefferquote je Feld, komplett richtige Fä
 
 ### Ergebnisse
 
-> Stand 28.10.2026, 40 Testfälle. Sonnet und Haiku sind noch nicht gemessen. Vollständiger Bericht: [`ergebnisse/2026-10-28_2103_claude-opus-5-5_medium.md`](ergebnisse/2026-10-28_2103_claude-opus-5-5_medium.md)
+> Stand 28.10.2026, 40 Testfälle. Berichte mit jeder Abweichung in [`ergebnisse/`](ergebnisse/).
 
 | Modell | effort | komplett richtig | Kategorie | Lead-Klasse | Eskalation | Kosten / 1.000 Anfragen | Dauer (Median) |
 |---|---|---|---|---|---|---|---|
 | claude-opus-5-5 | medium | 40/40 (100 %) | 40/40 | 16/16 | 40/40 | 13,62 $ | 5,0 s |
-| claude-sonnet-5-5 | medium | – | – | – | – | – | – |
-| claude-haiku-5-5 | low | – | – | – | – | – | – |
+| claude-sonnet-5-5 | medium | 40/40 (100 %) | 40/40 | 16/16 | 40/40 | 7,16 $ | 3,5 s |
+| claude-haiku-5-5 | low | 38/40 (95 %) | 38/40 | 16/16 | 40/40 | 0,45 $ | 3,4 s |
+
+Haiku verfehlt zwei Kategorien: Eine Wartungsanfrage für eine fremd gebaute Anlage (L21) wird zur Neuanfrage, eine Testnachricht (L37) zu „sonstiges“ statt Spam. Beides landet trotzdem beim Büro, Leads und Eskalationen sind nicht betroffen. Für den Alltag reicht Sonnet: gleiche Trefferquote wie Opus zum halben Preis.
 
 ## Datenschutz und Grenzen
 
