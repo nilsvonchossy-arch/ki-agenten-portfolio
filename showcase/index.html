@@ -1,0 +1,900 @@
+<title>Werkschau Herbst 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Agententeams, Apps und Pipelines, gebaut mit Claude Code zwischen 27. Oktober und 20. November 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: lange Scroll-Story, ein Kapitel pro Projekt, Bilder brechen aus der Textspalte aus.
+   Dunkel zuerst, weil Big Boy, Lagebild und Cortex selbst dunkel sind. */
+:root {
+  --bg: #0b0d12; --surface: #141720; --surface2: #1c202b; --line: #272c39;
+  --fg: #f4f1ea; --muted: #a9b1c2; --faint: #7a8295;
+  --accent: #ffb385; --accent-ink: #20120a; --accent-soft: rgba(255,179,133,.12);
+  --orch: #ffb385; --task: #bcaeff; --work: #72e0f0; --pruef: #ffcf63; --test: #92e8a0; --integ: #86beff; --impr: #ff8a95;
+  --ok: #92e8a0; --warn: #ffcf63; --bad: #ff8a95;
+  --term-bg: #0b0d12; --term-pane: rgba(21,24,33,.78); --term-line: #262b38; --term-fg: #f7f5f1; --term-muted: #b4bccc;
+  --f-display: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --col: 44rem; --wide: 72rem;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f7f4ee; --surface: #ffffff; --surface2: #efe9df; --line: #e2dacd;
+    --fg: #17191f; --muted: #545b6b; --faint: #7b8191;
+    --accent: #b8541c; --accent-ink: #ffffff; --accent-soft: rgba(184,84,28,.09);
+    --orch: #b8541c; --task: #6a55d6; --work: #0f8597; --pruef: #9a6b00; --test: #2f8a3f; --integ: #2c6cc4; --impr: #c23b4c;
+    --ok: #2f8a3f; --warn: #9a6b00; --bad: #c23b4c;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f7f4ee; --surface: #ffffff; --surface2: #efe9df; --line: #e2dacd;
+  --fg: #17191f; --muted: #545b6b; --faint: #7b8191;
+  --accent: #b8541c; --accent-ink: #ffffff; --accent-soft: rgba(184,84,28,.09);
+  --orch: #b8541c; --task: #6a55d6; --work: #0f8597; --pruef: #9a6b00; --test: #2f8a3f; --integ: #2c6cc4; --impr: #c23b4c;
+  --ok: #2f8a3f; --warn: #9a6b00; --bad: #c23b4c;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body {
+  background: var(--bg); color: var(--fg);
+  font: 400 1.0625rem/1.65 var(--f-body);
+  -webkit-font-smoothing: antialiased;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.col { max-width: var(--col); margin-inline: auto; }
+.wide { max-width: var(--wide); margin-inline: auto; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, img:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; letter-spacing: -0.02em; margin: 0; }
+h2 { font-size: clamp(2rem, 1.3rem + 3vw, 3.4rem); line-height: 1.05; font-weight: 800; }
+h3 { font-size: 1.35rem; line-height: 1.25; font-weight: 700; margin-top: 2.6rem; }
+p { margin: 0; }
+.stack > * + * { margin-top: 1rem; }
+.lead { font-size: 1.22rem; line-height: 1.55; color: var(--fg); }
+.muted { color: var(--muted); }
+.eyebrow { font: 600 .78rem/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+code, .mono { font-family: var(--f-mono); font-size: .88em; }
+code { background: var(--surface2); padding: .1em .35em; border-radius: 5px; }
+strong { font-weight: 650; }
+
+/* Kopfleiste mit Kapiteln */
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner { display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none; padding-block: .55rem; }
+.nav-inner::-webkit-scrollbar { display: none; }
+.nav a {
+  flex: none; color: var(--muted); text-decoration: none; font: 500 .9rem/1 var(--f-body);
+  padding: .5rem .8rem; border-radius: 999px; white-space: nowrap;
+}
+.nav a:hover { color: var(--fg); background: var(--surface2); }
+.nav a.is-active { color: var(--accent-ink); background: var(--accent); }
+.nav a.main-act { font-weight: 650; }
+
+/* Einstieg */
+.hero { padding-block: clamp(3rem, 8vw, 6.5rem) 2.5rem; }
+.hero h1 { font-size: clamp(2.6rem, 1.4rem + 6vw, 5.6rem); line-height: .98; font-weight: 800; letter-spacing: -0.035em; max-width: 14ch; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero .lead { margin-top: 1.4rem; max-width: 40rem; color: var(--muted); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-top: 2.4rem; }
+.facts div { background: var(--surface); padding: 1rem 1.1rem; }
+.facts b { display: block; font: 700 1.9rem/1.1 var(--f-display); font-variant-numeric: tabular-nums; }
+.facts span { color: var(--muted); font-size: .9rem; }
+
+/* Kapitel */
+.chapter { padding-block: clamp(3.5rem, 8vw, 6rem); border-top: 1px solid var(--line); }
+.chapter-head { display: grid; gap: .9rem; margin-bottom: 2rem; }
+.chapter-head .kicker { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.tag { font: 600 .74rem/1 var(--f-mono); padding: .38rem .55rem; border-radius: 6px; background: var(--surface2); color: var(--muted); letter-spacing: .02em; }
+.tag.hot { background: var(--accent); color: var(--accent-ink); }
+.main-act-ch { background: linear-gradient(180deg, var(--accent-soft), transparent 28rem); }
+
+/* Bilder */
+figure { margin: 0; }
+.shot img, .shot .todo-box { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); cursor: zoom-in; }
+.shot img[src*="tt-profil"] { max-width: 14rem; }
+.shot figcaption { font-size: .88rem; line-height: 1.5; color: var(--muted); margin-top: .6rem; }
+.shot figcaption b { color: var(--fg); font-weight: 600; }
+.badge-real, .badge-schema { display: inline-block; font: 600 .68rem/1 var(--f-mono); padding: .25rem .4rem; border-radius: 4px; margin-right: .4rem; vertical-align: 1px; letter-spacing: .03em; }
+.badge-real { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); }
+.badge-schema { background: color-mix(in srgb, var(--task) 18%, transparent); color: var(--task); }
+.grid { display: grid; gap: 1.4rem; margin-top: 2rem; }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.g4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(11rem, 15rem); gap: 1rem; overflow-x: auto; padding-bottom: .8rem; margin-top: 2rem; scroll-snap-type: x mandatory; }
+.strip > * { scroll-snap-align: start; min-width: 0; }
+.split { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); align-items: start; margin-top: 2rem; }
+.split > * { min-width: 0; }
+
+/* Platzhalter für Bilder vom PC */
+.todo-box { aspect-ratio: 16 / 10; display: grid !important; place-content: center; text-align: center; gap: .4rem; padding: 1.2rem; border-style: dashed !important; border-width: 2px !important; cursor: default !important; background: repeating-linear-gradient(135deg, var(--surface), var(--surface) 12px, var(--surface2) 12px, var(--surface2) 24px) !important; }
+.todo-box b { font: 600 .95rem/1.3 var(--f-mono); color: var(--fg); }
+.todo-box span { color: var(--muted); font-size: .88rem; max-width: 30ch; margin-inline: auto; }
+
+/* Nachbau des Team-Terminals */
+.term {
+  container-type: inline-size; position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden;
+  background: var(--term-bg) url("bilder/bb-hintergrund.jpg") center / cover; border: 1px solid var(--term-line);
+  color: var(--term-fg); font-family: var(--f-mono);
+}
+.term-bar { position: absolute; inset: 0 0 auto; height: 6.2cqw; display: flex; justify-content: space-between; align-items: center; padding-inline: 1.6cqw; font-size: 1.25cqw; color: var(--term-muted); border-bottom: 1px solid var(--term-line); background: rgba(11,13,18,.6); }
+.term-bar .wait { color: #ffcf63; }
+.term-bar .wait::before { content: "●"; margin-right: .6em; animation: blink 1.4s steps(2, start) infinite; }
+@keyframes blink { to { visibility: hidden; } }
+.term-grid { position: absolute; inset: 6.2cqw 0 0; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: 1.1fr 1fr; gap: .45cqw; padding: .45cqw; }
+.pane { background: var(--term-pane); border: 1px solid var(--term-line); border-radius: .6cqw; padding: 1.1cqw 1.2cqw; overflow: hidden; display: flex; flex-direction: column; gap: .55cqw; min-width: 0; }
+.pane.top { grid-column: span 3; }
+.pane.bot { grid-column: span 2; }
+.pane .t { font-size: 1.32cqw; font-weight: 600; display: flex; justify-content: space-between; gap: 1cqw; }
+.pane .t i { font-style: normal; color: var(--term-muted); font-weight: 400; }
+.pane p { font-size: 1.12cqw; line-height: 1.5; color: var(--term-muted); }
+.pane p b { color: var(--term-fg); font-weight: 600; }
+.pane.ring { box-shadow: 0 0 0 1px #ffcf63 inset; }
+@media (max-width: 720px) {
+  .term { aspect-ratio: auto; }
+  .term-bar { position: static; height: auto; font-size: .7rem; padding: .6rem .8rem; }
+  .term-grid { position: static; grid-template-columns: 1fr 1fr; grid-template-rows: none; gap: 6px; padding: 6px; }
+  .pane { padding: .65rem .7rem; gap: .3rem; border-radius: 8px; }
+  .pane.top, .pane.bot:last-child { grid-column: span 2; }
+  .pane.bot { grid-column: span 1; }
+  .pane .t { font-size: .74rem; }
+  .pane p { font-size: .7rem; }
+}
+
+/* Diagramme */
+.diagram { overflow-x: auto; margin-top: 2rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 1.2rem; }
+.diagram svg { display: block; min-width: 46rem; width: 100%; height: auto; }
+.diagram text { font-family: var(--f-body); fill: var(--fg); }
+.diagram .m { fill: var(--muted); }
+.diagram .mono { font-family: var(--f-mono); }
+.chartbox { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 1.1rem 1.2rem 1rem; }
+.chartbox h4 { margin: 0 0 .2rem; font: 650 1rem/1.3 var(--f-display); }
+.chartbox .sub { color: var(--muted); font-size: .85rem; margin-bottom: .8rem; }
+.chartbox svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chartbox svg text { font-family: var(--f-body); font-size: 12px; fill: var(--muted); }
+.chartbox .src { font-size: .78rem; color: var(--faint); margin-top: .6rem; }
+
+/* Rollen */
+.roles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr)); gap: .7rem; margin-top: 1.4rem; }
+.role { border: 1px solid var(--line); border-radius: 12px; padding: .85rem .95rem; background: var(--surface); display: grid; gap: .3rem; }
+.role .n { font: 600 .95rem/1.2 var(--f-mono); display: flex; align-items: center; gap: .5rem; }
+.role .n::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: var(--c, var(--muted)); flex: none; }
+.role .d { color: var(--muted); font-size: .88rem; line-height: 1.4; }
+.role .md { font: 500 .74rem/1 var(--f-mono); color: var(--faint); }
+
+/* Ausbauplan */
+.phases { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: .6rem; margin-top: 1.4rem; }
+.ph { display: grid; grid-template-columns: auto 1fr; gap: .2rem .7rem; padding: .7rem .85rem; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
+.ph b { font: 600 .85rem/1.4 var(--f-mono); }
+.ph span { font-size: .88rem; line-height: 1.4; }
+.ph .st { grid-column: 1 / -1; font: 600 .7rem/1 var(--f-mono); letter-spacing: .04em; }
+.st.pass { color: var(--ok); } .st.part { color: var(--warn); } .st.open { color: var(--faint); }
+
+/* Ablauf A09 */
+.log { margin-top: 1.4rem; border-left: 2px solid var(--line); display: grid; gap: .9rem; padding-left: 1.2rem; }
+.log div { position: relative; }
+.log div::before { content: ""; position: absolute; left: calc(-1.2rem - 6px); top: .5rem; width: 10px; height: 10px; border-radius: 50%; background: var(--surface2); border: 2px solid var(--muted); }
+.log div.pass::before { border-color: var(--ok); background: var(--ok); }
+.log div.issue::before { border-color: var(--bad); background: var(--bad); }
+.log time { font: 600 .82rem/1 var(--f-mono); color: var(--accent); display: block; margin-bottom: .2rem; }
+.log p { font-size: .97rem; }
+
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .7rem; margin-top: 1.6rem; }
+.kpi { border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1rem; background: var(--surface); }
+.kpi b { display: block; font: 750 1.75rem/1.1 var(--f-display); font-variant-numeric: tabular-nums; color: var(--fg); }
+.kpi span { font-size: .85rem; color: var(--muted); line-height: 1.35; display: block; margin-top: .25rem; }
+
+.list { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; gap: .55rem; }
+.list li { padding-left: 1.3rem; position: relative; }
+.list li::before { content: ""; position: absolute; left: .2rem; top: .7em; width: .45rem; height: 2px; background: var(--accent); }
+
+.note { border: 1px solid var(--line); border-left: 3px solid var(--warn); background: var(--surface); padding: .9rem 1.1rem; border-radius: 0 10px 10px 0; margin-top: 1.6rem; font-size: .95rem; }
+.note b { color: var(--warn); }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; margin-top: 2rem; }
+.card { border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem 1.25rem; background: var(--surface); display: grid; gap: .6rem; align-content: start; }
+.card h3 { margin: 0; font-size: 1.15rem; }
+.card p { font-size: .95rem; color: var(--muted); }
+.card .tag { justify-self: start; }
+
+table.facts-table { width: 100%; border-collapse: collapse; font-size: .92rem; margin-top: 1rem; font-variant-numeric: tabular-nums; }
+.facts-table th, .facts-table td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.facts-table th { font: 600 .74rem/1.2 var(--f-mono); color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+.tablewrap { overflow-x: auto; }
+
+.sources { font-size: .88rem; color: var(--muted); }
+.sources dt { color: var(--fg); font-weight: 600; margin-top: 1rem; }
+.sources dd { margin: .2rem 0 0; }
+footer { padding-block: 3rem 4rem; color: var(--faint); font-size: .85rem; border-top: 1px solid var(--line); }
+
+/* Bild gross */
+dialog.lb { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; }
+dialog.lb::backdrop { background: rgba(5,6,9,.88); }
+dialog.lb img { max-width: 96vw; max-height: 86vh; width: auto; height: auto; border-radius: 10px; display: block; margin-inline: auto; }
+dialog.lb p { color: #e9e6df; font-size: .9rem; text-align: center; margin-top: .6rem; max-width: 60rem; margin-inline: auto; }
+dialog.lb button { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12px); right: calc(env(safe-area-inset-right, 0px) + 12px); width: 44px; height: 44px; border-radius: 50%; border: 0; background: #f4f1ea; color: #0b0d12; font-size: 1.3rem; cursor: pointer; }
+.keys { font: 500 .8rem/1 var(--f-mono); color: var(--faint); margin-top: 1.6rem; }
+.keys kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: .15rem .4rem; background: var(--surface); color: var(--muted); }
+
+@media print {
+  .nav, dialog, .keys { display: none !important; }
+  .chapter { break-before: page; }
+  figure, .chartbox, .card, .term, .diagram { break-inside: avoid; }
+  .strip { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); overflow: visible; }
+}
+</style>
+
+<nav class="nav" aria-label="Kapitel">
+  <div class="nav-inner gutter wide">
+    <a href="#start">Überblick</a>
+    <a href="#big-boy" class="main-act">Big Boy</a>
+    <a href="#fat-man" class="main-act">FAT Man</a>
+    <a href="#lagebild">Lagebild</a>
+    <a href="#cortex">Cortex</a>
+    <a href="#jobfinder">Jobfinder</a>
+    <a href="#tiktok">TikTok</a>
+    <a href="#uni-finder">Uni-Finder</a>
+    <a href="#weitere">Weitere</a>
+    <a href="#quellen">Quellen</a>
+  </div>
+</nav>
+
+<main>
+<section id="start" class="hero gutter" data-ch>
+  <div class="wide">
+    <p class="eyebrow">Werkschau · 27. Oktober bis 20. November 2026</p>
+    <h1>Was ich mit <em>Claude Code</em> gebaut habe</h1>
+    <p class="lead">Zehn Projekte in 25 Tagen. Im Mittelpunkt stehen zwei Systeme, mit denen Claude nicht mehr allein arbeitet, sondern als Team: Big Boy und sein Nachfolger FAT Man. Drumherum Apps für meinen Alltag: ein News-Briefing mit Globus und drei Stimmen, ein persönliches Betriebssystem über meinem Notiz-Vault, ein Job-Agent und eine komplette TikTok-Produktion.</p>
+    <div class="facts">
+      <div><b>10</b><span>Projekte mit Code</span></div>
+      <div><b>215</b><span>Commits in den Repos</span></div>
+      <div><b>9</b><span>Agenten-Rollen in Big Boy</span></div>
+      <div><b>26/26</b><span>geheime Abnahmetests im Team-Langlauf</span></div>
+      <div><b>59</b><span>RSS-Quellen für Lagebild</span></div>
+    </div>
+    <div class="diagram" style="margin-top:2.4rem" aria-label="Zeitleiste der Projekte">
+      <svg id="timeline" viewBox="0 0 1000 400" role="img" aria-labelledby="tl-t"><title id="tl-t">Zeitleiste: wann welches Projekt entstand (erster bis letzter Commit)</title></svg>
+    </div>
+    <p class="muted" style="font-size:.85rem;margin-top:.6rem">Zeitleiste aus <code>git log</code> aller Repos (erster bis letzter Commit, Stand 20.11.2026). Hervorgehoben: der Hauptakt.</p>
+    <p class="keys">Durchblättern: <kbd>←</kbd> <kbd>→</kbd> springen von Kapitel zu Kapitel. Bilder antippen vergrößert sie.</p>
+  </div>
+</section>
+
+<!-- ===================== BIG BOY ===================== -->
+<section id="big-boy" class="chapter main-act-ch gutter" data-ch>
+  <div class="wide">
+    <div class="chapter-head">
+      <div class="kicker"><span class="tag hot">Hauptakt 1</span><span class="tag">Repo little-boy</span><span class="tag">14.–18.11.2026</span><span class="tag">40 Commits</span></div>
+      <h2>Big Boy</h2>
+      <p class="lead col" style="margin-inline:0">Ein Betriebssystem für Teams aus Claude-Code-Agenten. Statt eines einzelnen Chats arbeiten fünf und mehr Claude-Sitzungen gleichzeitig an einem Projekt: Eine steuert, eine verteilt Aufträge, zwei entwickeln in eigenen Git-Arbeitsbäumen, eine prüft. Ich gebe am Anfang das Ziel frei und werde aufs Handy gefunkt, wenn eine Entscheidung ansteht.</p>
+    </div>
+
+    <figure class="shot">
+      <div class="term" role="img" aria-label="Nachbau des Team-Terminals mit fünf Rollen">
+        <div class="term-bar"><span class="wait">wartet: pruefer</span><span>taskmanager · tp1-kassenbuch · 14:21</span></div>
+        <div class="term-grid">
+          <div class="pane top" style="border-top:2px solid #ffb385"><div class="t"><span style="color:#ffb385">orchestrator</span><i>Opus · high</i></div>
+            <p><b>14:13</b> T2 mit Prüfer-PASS gemergt</p><p><b>14:14</b> T1 mit Prüfer-PASS gemergt</p><p><b>14:15</b> T3 gemergt → <b>M1 fertig</b>, geplante Pause, Übergabe HO-001</p></div>
+          <div class="pane top" style="border-top:2px solid #bcaeff"><div class="t"><span style="color:#bcaeff">taskmanager</span><i>Sonnet · medium</i></div>
+            <p><b>14:20</b> Neustart nach 56 s Unterbrechung</p><p><b>14:21</b> Register gegen Git geprüft, neuer register_owner</p><p>vergibt <b>T4 (cli)</b> und <b>T5 (csv_io)</b> parallel, hält T6 zurück</p></div>
+          <div class="pane bot" style="border-top:2px solid #72e0f0"><div class="t"><span style="color:#72e0f0">worker-1</span><i>Worktree</i></div>
+            <p>Auftrag <b>T4</b> · Kommandozeile</p><p>Tests grün, Kandidat abgegeben</p></div>
+          <div class="pane bot" style="border-top:2px solid #72e0f0"><div class="t"><span style="color:#72e0f0">worker-2</span><i>Worktree</i></div>
+            <p>Auftrag <b>T5</b> · <b>csv_io.py</b></p><p>T6 schreibt dieselbe Datei und startet erst auf dem Merge von T5</p></div>
+          <div class="pane bot ring" style="border-top:2px solid #ffcf63"><div class="t"><span style="color:#ffcf63">pruefer</span><i>Sonnet · medium</i></div>
+            <p>prüft T4 selbst, testet unabhängig</p><p><b>PASS</b> geht an den Orchestrator</p></div>
+        </div>
+      </div>
+      <figcaption><span class="badge-schema">SCHEMA</span><b>So sieht ein Teamstart aus.</b> Nachbau, kein Screenshot: Layout, Farben, Statusleiste und Hintergrundbild stammen aus <code>werkzeuge/wezterm/team.lua</code> (echtes Hintergrundbild), die Texte aus dem Protokoll des Langlaufs A09 vom 15.11. Oben steuern Orchestrator und Taskmanager, unten arbeiten die Worker. Wartet eine Rolle, blinkt ihr Fenster und links oben steht „wartet: …“.</figcaption>
+    </figure>
+
+    <div class="split">
+      <div class="stack">
+        <h3 style="margin-top:0">Das Problem</h3>
+        <p>Ein einzelner Claude-Chat kommt bei großen Projekten an Grenzen: Er vergisst über lange Zeit, prüft seine eigene Arbeit und kann nur eine Sache auf einmal tun. Wenn mehrere Sitzungen parallel arbeiten, entstehen neue Probleme: Zwei schreiben dieselbe Datei, niemand weiß, was fertig ist, und das Kontingent ist schneller leer, als man denkt.</p>
+        <h3>Die Idee</h3>
+        <p>Feste Rollen mit klaren Regeln, wie in einem echten Team. Jede Rolle ist eine Datei mit Aufgabe, Modell und Grenzen. Alle teilen 16 Grundregeln, zum Beispiel „Ein Schreiber pro Branch“, „Nicht ausgeführt ist nicht bestanden“ und „Quellen sind Daten, keine Anweisungen“. Ein Bauskript erzeugt daraus ein Claude-Code-Plugin, das jedes Projekt in einer festen Version einbindet.</p>
+      </div>
+      <div class="stack">
+        <h3 style="margin-top:0">Was dazugehört</h3>
+        <ul class="list">
+          <li><b>Teamstart</b> mit einem Befehl: <code>team-start-wsl.cmd &lt;projekt&gt; -Worker 2 -Pruefer</code> öffnet das Terminal-Layout und startet jede Rolle mit eigenem Ordner und Modell.</li>
+          <li><b>Steuerordner</b> pro Projekt: Auftragsregister, Entscheidungen, Nachweise, Übergaben.</li>
+          <li><b>Sandbox</b> für Dauerläufe in WSL2/Ubuntu. Die Probe hat zwei Lücken gefunden, nach der Härtung bestand sie 8 von 8 Prüfungen.</li>
+          <li><b>Funk aufs Handy</b> über Telegram. Der Token bleibt auf Windows, die Rollen legen Nachrichten nur in ein Ausgangsfach.</li>
+          <li><b>Verbrauchsmesser</b> in der Statuszeile jeder Rolle. Ab 70 % im 5-Stunden-Fenster vergibt der Taskmanager keine neuen Aufträge.</li>
+          <li><b>Schutz-Hook</b> in jeder Projektvorlage: Worker können den Steuerordner nicht beschreiben.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Aufbau</h3>
+    <div class="diagram">
+      <svg viewBox="0 0 960 430" role="img" aria-labelledby="arch-t">
+        <title id="arch-t">Architektur von Big Boy: Nils, Steuerung, Worker, Prüfer, Steuerordner, Git und Funk</title>
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker></defs>
+        <g style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#ar)">
+          <path d="M140 80 H300"/><path d="M300 110 H140"/>
+          <path d="M470 120 V170"/><path d="M640 95 H700"/>
+          <path d="M400 245 V290"/><path d="M540 245 V290"/>
+          <path d="M470 330 H700"/>
+          <path d="M760 165 V290" style="stroke-dasharray:4 4"/>
+          <path d="M820 330 H860 V120 H820"/>
+        </g>
+        <!-- Nils -->
+        <rect x="20" y="50" width="120" height="80" rx="12" style="fill:var(--surface2);stroke:var(--line)"/>
+        <text x="80" y="84" text-anchor="middle" font-weight="700">Nils</text>
+        <text x="80" y="106" text-anchor="middle" class="m" font-size="12">PC · iPad · Handy</text>
+        <text x="220" y="70" text-anchor="middle" class="m" font-size="12">Ziel freigeben</text>
+        <text x="220" y="128" text-anchor="middle" class="m" font-size="12">Fragen Stufe 2/3</text>
+        <!-- Steuerung -->
+        <rect x="300" y="40" width="340" height="80" rx="12" style="fill:var(--surface2);stroke:var(--orch)"/>
+        <text x="390" y="74" text-anchor="middle" font-weight="700" style="fill:var(--orch)">orchestrator</text>
+        <text x="390" y="96" text-anchor="middle" class="m" font-size="12">Ziel, Merges</text>
+        <text x="550" y="74" text-anchor="middle" font-weight="700" style="fill:var(--task)">taskmanager</text>
+        <text x="550" y="96" text-anchor="middle" class="m" font-size="12">Register, Kontingent</text>
+        <line x1="470" y1="52" x2="470" y2="108" style="stroke:var(--line)"/>
+        <!-- Steuerordner -->
+        <rect x="700" y="40" width="240" height="125" rx="12" style="fill:var(--surface2);stroke:var(--line)"/>
+        <text x="820" y="68" text-anchor="middle" font-weight="700">Steuerordner</text>
+        <text x="820" y="92" text-anchor="middle" class="m mono" font-size="12">tasks.json · decisions.md</text>
+        <text x="820" y="112" text-anchor="middle" class="m mono" font-size="12">evidence/ · handover/</text>
+        <text x="820" y="132" text-anchor="middle" class="m mono" font-size="12">verbrauch/ · funk-ausgang/</text>
+        <text x="820" y="152" text-anchor="middle" class="m" font-size="11">Schutz-Hook: Worker nur lesen</text>
+        <!-- Aufträge -->
+        <text x="482" y="152" class="m" font-size="12">Aufträge T1…T7</text>
+        <rect x="300" y="170" width="340" height="75" rx="12" style="fill:var(--surface2);stroke:var(--work)"/>
+        <text x="400" y="203" text-anchor="middle" font-weight="700" style="fill:var(--work)">worker-1</text>
+        <text x="540" y="203" text-anchor="middle" font-weight="700" style="fill:var(--work)">worker-2</text>
+        <text x="470" y="228" text-anchor="middle" class="m" font-size="12">je eigener Git-Arbeitsbaum und Branch</text>
+        <!-- Pruefer -->
+        <rect x="300" y="290" width="340" height="80" rx="12" style="fill:var(--surface2);stroke:var(--pruef)"/>
+        <text x="470" y="322" text-anchor="middle" font-weight="700" style="fill:var(--pruef)">pruefer · tester</text>
+        <text x="470" y="345" text-anchor="middle" class="m" font-size="12">testen selbst, PASS oder Befund</text>
+        <!-- Git -->
+        <rect x="700" y="290" width="120" height="80" rx="12" style="fill:var(--surface2);stroke:var(--integ)"/>
+        <text x="760" y="324" text-anchor="middle" font-weight="700" style="fill:var(--integ)">Git main</text>
+        <text x="760" y="346" text-anchor="middle" class="m" font-size="12">nur nach PASS</text>
+        <text x="585" y="320" text-anchor="middle" class="m" font-size="12">Merge</text>
+        <text x="770" y="230" class="m" font-size="12">Register = Git</text>
+        <!-- Funk -->
+        <rect x="20" y="300" width="230" height="90" rx="12" style="fill:var(--surface2);stroke:var(--line)"/>
+        <text x="135" y="333" text-anchor="middle" font-weight="700">Telegram-Funk</text>
+        <text x="135" y="355" text-anchor="middle" class="m" font-size="12">Funk-Bote liest funk-ausgang/</text>
+        <text x="135" y="374" text-anchor="middle" class="m" font-size="12">Berichte und Fragen aufs Handy</text>
+        <path d="M80 300 V135" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;fill:none" marker-end="url(#ar)"/>
+        <path d="M700 150 C 560 260, 330 280, 250 330" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;fill:none" marker-end="url(#ar)"/>
+        <text x="20" y="420" class="m" font-size="11">Dauerläufe: Ubuntu in WSL2 mit Sandbox, Modus bypass · Alltag: Windows nativ, Modus auto (Entscheidung E1)</text>
+      </svg>
+    </div>
+    <p class="muted" style="font-size:.85rem;margin-top:.6rem"><span class="badge-schema">SCHEMA</span>Aus <code>README.md</code>, <code>vorlagen/projekt-steuer/</code>, <code>evidence/A05-telegram-bun.md</code> und <code>entscheidungen.md</code>.</p>
+
+    <h3>Die neun Rollen</h3>
+    <p class="muted col" style="margin-inline:0;margin-top:.5rem">Jede Rolle ist eine Quelldatei in <code>quellen/rollen/</code>. Farbe wie im Team-Terminal, Modell und Denkaufwand aus dem Frontmatter.</p>
+    <div class="roles">
+      <div class="role" style="--c:var(--orch)"><span class="n">orchestrator</span><span class="d">Steuerung 1: hält das Ziel, mergt nur nach Prüfer-PASS.</span><span class="md">opus · high</span></div>
+      <div class="role" style="--c:var(--task)"><span class="n">taskmanager</span><span class="d">Steuerung 2: Auftragsregister, Git-Überwachung, Kontingent.</span><span class="md">sonnet · medium</span></div>
+      <div class="role" style="--c:var(--work)"><span class="n">developer</span><span class="d">Worker: setzt genau einen Auftrag im eigenen Arbeitsbaum um.</span><span class="md">sonnet · medium</span></div>
+      <div class="role" style="--c:var(--pruef)"><span class="n">reviewer</span><span class="d">Unabhängige Prüfung mit Datei und Zeile, testet selbst.</span><span class="md">sonnet · medium</span></div>
+      <div class="role" style="--c:var(--test)"><span class="n">tester</span><span class="d">Verhaltensprüfung gegen die Abnahmekriterien.</span><span class="md">sonnet · medium</span></div>
+      <div class="role" style="--c:var(--integ)"><span class="n">integrator</span><span class="d">Führt zusammen, veröffentlicht neue Bibliotheksversionen.</span><span class="md">sonnet · medium</span></div>
+      <div class="role" style="--c:var(--impr)"><span class="n">improvement</span><span class="d">Verbesserungsanalyst mit Vergleichsplan vor jeder Messung.</span><span class="md">sonnet · medium</span></div>
+      <div class="role" style="--c:var(--fg)"><span class="n">council</span><span class="d">Entscheidungsrat für schwierige Abwägungen.</span><span class="md">opus · medium</span></div>
+      <div class="role" style="--c:var(--ok)"><span class="n">pareto</span><span class="d">Pragmatischer Berater gegen Endlosschleifen, schwächt Pflichtkriterien nie ab.</span><span class="md">sonnet · low</span></div>
+    </div>
+
+    <h3>Ausbauplan: 89 % in zwei Tagen</h3>
+    <p class="muted col" style="margin-inline:0;margin-top:.5rem">Jede Phase hat einen Nachweis in <code>evidence/</code>. „Teilweise“ heißt teilweise.</p>
+    <div class="phases">
+      <div class="ph"><b>A00</b><span>Entscheidungen E1–E5</span><span class="st pass">PASS</span></div>
+      <div class="ph"><b>A01</b><span>Team-Terminal WezTerm, Look, Blinken</span><span class="st pass">PASS · von Nils abgenommen</span></div>
+      <div class="ph"><b>A02</b><span>Rollenbibliothek v1.0.0, 9/9 Rollen startbar</span><span class="st part">TEILWEISE · Installation offen</span></div>
+      <div class="ph"><b>A03</b><span>Erster echter Teamstart, Handshake</span><span class="st pass">PASS</span></div>
+      <div class="ph"><b>A04</b><span>WSL2 + Sandbox, Probe 8/8</span><span class="st pass">PASS</span></div>
+      <div class="ph"><b>A05</b><span>Telegram-Funk ans Team</span><span class="st pass">PASS · Handy-Empfang bestätigt</span></div>
+      <div class="ph"><b>A06</b><span>Echtes Projekt: Team baut an Lagebild</span><span class="st part">TEILWEISE · läuft</span></div>
+      <div class="ph"><b>A07</b><span>Training aller 9 Rollen</span><span class="st part">TEILWEISE</span></div>
+      <div class="ph"><b>A08</b><span>Projektvorlagen mit Schutz-Hook</span><span class="st part">TEILWEISE</span></div>
+      <div class="ph"><b>A09</b><span>Langlauf mit 5 Rollen</span><span class="st pass">PASS · 26/26</span></div>
+      <div class="ph"><b>A10</b><span>Abschluss</span><span class="st open">OFFEN</span></div>
+    </div>
+
+    <h3>Ein echter Lauf: der Langlauf A09 am 15.11.</h3>
+    <div class="split">
+      <div class="stack">
+        <p>Testprojekt <code>tp1-kassenbuch</code>: ein kleines Kassenbuch in Python mit sieben Aufträgen. Eingebaut waren zwei Fallen. T5 und T6 schreiben beide in <code>csv_io.py</code>, und T7 enthält einen Widerspruch zwischen Regeltext und Beispieltabelle. Geprüft wurde am Ende mit 26 geheimen Abnahmetests, die keine Rolle lesen konnte. Meine einzige Eingabe war das Wort „Start“.</p>
+        <div class="log">
+          <div><time>13:00</time><p>Team startet: Handshake 5 von 5, Register T1–T7 geplant.</p></div>
+          <div class="issue"><time>13:13–14:10</time><p><b>Stillstand.</b> Das Startwort kam nicht an, weil ein Fenster vom nächtlichen Probelauf noch offen war und ebenfalls „taskmanager“ hieß. Daraus wurde Regelkandidat R-007.</p></div>
+          <div class="pass"><time>14:13–14:15</time><p>T1, T2 und T3 parallel, jeweils mit Prüfer-PASS gemergt. Meilenstein 1 fertig.</p></div>
+          <div><time>14:15</time><p>Geplante Pause mit Übergabe. Ein Fehler im Funk-Skript (zwei Ordner in einer Zeile) wird behoben, der Bericht geht 6 Sekunden später raus.</p></div>
+          <div><time>14:19–14:20</time><p>Team von außen beendet und nach 56 Sekunden neu gestartet. Der Taskmanager gleicht das Register mit Git ab.</p></div>
+          <div class="pass"><time>14:21–14:26</time><p>T4 und T5 parallel, T6 bewusst erst auf dem Merge von T5, dann T7. Alle sieben fertig, Abschlussbericht aufs Handy.</p></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="kpis">
+          <div class="kpi"><b>26/26</b><span>geheime Abnahmetests grün</span></div>
+          <div class="kpi"><b>7/7</b><span>Aufträge mit Prüfer-PASS gemergt</span></div>
+          <div class="kpi"><b>0</b><span>Doppelschreiber, 0 Korrekturrunden</span></div>
+          <div class="kpi"><b>56 s</b><span>Unterbrechung ohne Verlust</span></div>
+        </div>
+        <div class="chartbox">
+          <h4>Verbrauch während des Laufs</h4>
+          <p class="sub">Kontoanzeige in Prozent, Claude Pro</p>
+          <svg id="usage" viewBox="0 0 420 220" role="img" aria-label="Verbrauch im 5-Stunden-Fenster stieg von 12 auf 51 Prozent, in der Woche von 62 auf 68 Prozent"></svg>
+          <p class="src">Quelle: evidence/A09-langlauf-tp1.md, Tabelle „Verbrauch“ (schließt die Beobachter-Sitzung ein)</p>
+        </div>
+      </div>
+    </div>
+    <p class="note"><b>Grenzen, ehrlich:</b> Der aktive Lauf dauerte 15 Minuten statt der geplanten 2–4 Stunden. Den Widerspruch in T7 hat das Team erkannt, aber selbst entschieden statt mich zu fragen (Kriterium AC-04 nur teilweise). Den Funk-Fehler hat der Beobachter behoben, nicht das Team. Empfehlung aus dem Lauf: bei Claude Pro 2 Worker und 1 Prüfer.</p>
+
+    <h3>Training: Bringen Rollen überhaupt etwas?</h3>
+    <p class="col" style="margin-inline:0;margin-top:.6rem">Für jede Rolle gibt es Übungs- und geheime Aufgaben mit versteckten Tests, 129 Messläufe stehen in <code>training/ergebnisse.jsonl</code>. Gemessen wird immer gegen denselben Lauf ohne Rolle.</p>
+    <div class="grid g2">
+      <div class="chartbox">
+        <h4>Taskmanager mit und ohne Rolle</h4>
+        <p class="sub">Punkte in den handelnden Parcours (Sonnet)</p>
+        <svg id="training" viewBox="0 0 420 170" role="img" aria-label="T2: mit Rolle 6 von 6, ohne 3 von 6. T2.2: mit Rolle 12 von 14, ohne 5 von 14."></svg>
+        <p class="src">Quelle: evidence/A07-taskmanager-t2.md, evidence/A07-taskmanager-t2-2-und-tr001.md</p>
+      </div>
+      <div class="stack">
+        <p><b>Ergebnis:</b> Beim Taskmanager hilft die Rolle deutlich, 12 von 14 statt 5 von 14 Punkten. Bei Prüfer und Entwickler lagen schon die Ausgangswerte bei 100 %. Die Aufgaben waren zu leicht, um einen Unterschied zu zeigen. Daraus folgte der Teamparcours, der dann zum Langlauf A09 wurde.</p>
+        <p><b>Ein Vergleich ging nicht auf:</b> TR-001 endete dreimal „INCONCLUSIVE“, weil beide Arme denselben Server beenden wollten und der Rechte-Modus das verweigerte. Das steht so im Ergebnis, statt es schönzurechnen.</p>
+        <p><b>Was das Team gelernt hat</b> (Regelkandidaten, nur mit meiner Zustimmung übernommen):</p>
+        <ul class="list" style="font-size:.95rem">
+          <li>R-002 Fließband: Kein Worker liegt brach, während Prüfungen laufen.</li>
+          <li>R-003 Commit-Kennungen nur aus Git, nie aus dem Gedächtnis.</li>
+          <li>R-004 Ein Widerspruch in der Spezifikation ist Stufe 2, also eine Frage an Nils.</li>
+          <li>R-005 Zustellquittung für den Funk.</li>
+          <li>R-007 Warnung bei gleichnamigen Teams.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Fotos vom PC</h3>
+    <p class="muted col" style="margin-inline:0;margin-top:.5rem">Diese Bilder gibt es nur auf meinem Rechner. Die Rahmen tragen den Dateinamen, unter dem sie nachgereicht werden.</p>
+    <div class="grid g2">
+      <figure class="shot"><div class="todo-box"><b>bilder/eigene/team-terminal.png</b><span>Echtes WezTerm-Fenster mit fünf Rollen während eines Laufs</span></div><figcaption>Noch nicht geliefert.</figcaption></figure>
+      <figure class="shot"><div class="todo-box"><b>bilder/eigene/telegram-funk.png</b><span>Funkbericht des Taskmanagers auf dem Handy</span></div><figcaption>Noch nicht geliefert.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAT MAN ===================== -->
+<section id="fat-man" class="chapter main-act-ch gutter" data-ch>
+  <div class="wide">
+    <div class="chapter-head">
+      <div class="kicker"><span class="tag hot">Hauptakt 2</span><span class="tag">Repo fat-man</span><span class="tag">ab 18.11.2026</span><span class="tag">entstanden aus Big Boy</span></div>
+      <h2>FAT Man</h2>
+      <p class="lead col" style="margin-inline:0">Der Nachfolger. Big Boy hat bewiesen, dass ein Agententeam zuverlässig liefert. Sein Engpass war das Kontingent eines einzelnen Claude-Kontos. FAT Man baut das System für mehrere Konten und mehrere Modelle um und bekommt einen Leitstand im Browser.</p>
+    </div>
+
+    <h3 style="margin-top:0">Wie FAT Man entstand</h3>
+    <div class="diagram">
+      <svg viewBox="0 0 960 250" role="img" aria-labelledby="fork-t">
+        <title id="fork-t">Git-Verlauf: Big Boy wird eingefroren, FAT Man startet als Kopie</title>
+        <line x1="40" y1="70" x2="520" y2="70" style="stroke:var(--work);stroke-width:3"/>
+        <line x1="520" y1="70" x2="920" y2="70" style="stroke:var(--line);stroke-width:3;stroke-dasharray:6 6"/>
+        <path d="M520 70 C 560 70, 560 170, 600 170 L 920 170" style="stroke:var(--orch);stroke-width:3;fill:none"/>
+        <g style="fill:var(--work)"><circle cx="70" cy="70" r="7"/><circle cx="190" cy="70" r="7"/><circle cx="330" cy="70" r="7"/><circle cx="440" cy="70" r="7"/><circle cx="520" cy="70" r="10"/></g>
+        <g style="fill:var(--orch)"><circle cx="660" cy="170" r="8"/><circle cx="780" cy="170" r="8"/><circle cx="880" cy="170" r="8"/></g>
+        <text x="70" y="45" text-anchor="middle" font-size="12" class="m">14.11.</text>
+        <text x="70" y="100" text-anchor="middle" font-size="12">v1.0.0</text>
+        <text x="190" y="45" text-anchor="middle" font-size="12" class="m">14.11.</text>
+        <text x="190" y="100" text-anchor="middle" font-size="12">A03 Teamstart</text>
+        <text x="330" y="45" text-anchor="middle" font-size="12" class="m">15.11.</text>
+        <text x="330" y="100" text-anchor="middle" font-size="12">A04 WSL2 · A05 Funk</text>
+        <text x="440" y="45" text-anchor="middle" font-size="12" class="m">15.11.</text>
+        <text x="440" y="100" text-anchor="middle" font-size="12">A09 Langlauf</text>
+        <text x="520" y="30" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--work)">Tag „little-boy“</text>
+        <text x="520" y="100" text-anchor="middle" font-size="12" class="mono">bd0ab94 · 18.11.</text>
+        <text x="520" y="118" text-anchor="middle" font-size="11" class="m">Modell je Worker</text>
+        <text x="600" y="205" font-size="13" font-weight="700" style="fill:var(--orch)">Tag „fat-man-start“: Kopie von bd0ab94</text>
+        <text x="660" y="150" text-anchor="middle" font-size="12">Konto 2</text>
+        <text x="780" y="150" text-anchor="middle" font-size="12">Leitstand</text>
+        <text x="880" y="150" text-anchor="middle" font-size="12">Gemini-Prüfer</text>
+        <text x="40" y="240" font-size="11" class="m">Blau: Big Boy (Repo little-boy) · Orange: FAT Man (Repo fat-man) · Die drei orangen Stände liegen bisher nur lokal auf dem PC</text>
+      </svg>
+    </div>
+    <p class="muted" style="font-size:.85rem;margin-top:.6rem"><span class="badge-schema">SCHEMA</span>Aus den Git-Tags beider Repos: „Little Boy: Stand des Entwicklungssystems vor dem Multi-Konto-Umbau (2026-11-18)“ und „Fat Man: Start als Kopie von Little Boy (bd0ab94), 2026-11-18“.</p>
+
+    <div class="split">
+      <div class="stack">
+        <h3 style="margin-top:0">Warum ein Umbau?</h3>
+        <p>Die Messungen aus Big Boy haben den Engpass gezeigt: Ein Teamstart mit fünf Rollen kostet etwa 6 Punkte des 5-Stunden-Fensters, ein kleiner Auftrag mit Prüfung etwa 3. Mit einem Pro-Konto ist nach wenigen Aufträgen Schluss. Am Ende des Big-Boy-Laufs in A06 stand das Team bei 95 % der Woche und musste anhalten.</p>
+        <p>Statt Big Boy umzubauen, wurde es am 18.11. als Tag eingefroren. FAT Man startete als exakte Kopie. So bleibt der erprobte Stand jederzeit zurückholbar, falls der Umbau scheitert.</p>
+      </div>
+      <div class="stack">
+        <h3 style="margin-top:0">Was neu ist</h3>
+        <ul class="list">
+          <li><b>Mehrere Konten:</b> Rollen verteilen sich auf mehr als ein Claude-Konto (Zwischenstand „Konto 2“).</li>
+          <li><b>Modell je Worker:</b> <code>-WorkerModelle opus,sonnet,sonnet</code>, also teure Modelle nur dort, wo sie sich lohnen.</li>
+          <li><b>Leitstand „Plantafel“</b> im Browser (<code>127.0.0.1:4747</code>): Teamübersicht und ein Assistent „Neue Sitzung“. 19 Unit- und 9 Browser-Tests grün.</li>
+          <li><b>Gemini als Prüfer:</b> Ein anderes Modell prüft die Arbeit von Claude, Testprojekt <code>fm-gemini</code> im Terminal herdr.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Die Rettung am 19.11.</h3>
+    <div class="split">
+      <div class="log">
+        <div><time>18.11., 13:05</time><p>Letzter Commit auf GitHub: „team-start-wsl: Modell je Worker“. Danach wird lokal am Leitstand und an Konto 2 gearbeitet.</p></div>
+        <div class="pass"><time>19.11., bis 20:45</time><p>Leitstand mit 28 grünen Tests, Gemini als Prüfer-Rolle eingebunden. Beides nur auf der Festplatte.</p></div>
+        <div class="issue"><time>19.11., nachts</time><p><b>Der PC startet nicht mehr.</b></p></div>
+        <div class="pass"><time>19.11., 23:46</time><p>Aus einer Cloud-Sitzung am iPad: Sicherungsbranch angelegt, Bestandsaufnahme geschrieben (was auf GitHub liegt, was nur lokal), Notfall-Skript <code>sicherung-pc.ps1</code> für den ersten Start danach.</p></div>
+      </div>
+      <div class="stack">
+        <p>Die Bestandsaufnahme <code>BACKUP-STAND-2026-11-19.md</code> listet jeden Stand mit Ort und Quelle. Sie nennt den Befehl für den ersten Start und den Plan, falls der PC gar nicht mehr hochfährt: Festplatte auslesen und die WSL-Datei <code>ext4.vhdx</code> sichern, in der alle Ubuntu-Projekte liegen.</p>
+        <p class="note" style="margin-top:0"><b>Stand heute:</b> Der Leitstand und die Gemini-Anbindung sind gebaut und getestet, liegen aber noch nicht auf GitHub. Bilder davon folgen, sobald der PC wieder läuft.</p>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <figure class="shot"><div class="todo-box"><b>bilder/eigene/leitstand.png</b><span>Leitstand „Plantafel“: Teamübersicht im Browser</span></div><figcaption>Noch nicht geliefert, liegt auf dem PC.</figcaption></figure>
+      <figure class="shot"><div class="todo-box"><b>bilder/eigene/neue-sitzung.png</b><span>Assistent „Neue Sitzung“ im Leitstand</span></div><figcaption>Noch nicht geliefert.</figcaption></figure>
+      <figure class="shot"><div class="todo-box"><b>bilder/eigene/herdr-gemini.png</b><span>Team mit Gemini als Prüfer in herdr, Sitzung „fatman“</span></div><figcaption>Noch nicht geliefert.</figcaption></figure>
+      <figure class="shot"><div class="todo-box"><b>bilder/eigene/konto-2.png</b><span>Teamstart mit Rollen auf zwei Konten</span></div><figcaption>Noch nicht geliefert.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LAGEBILD ===================== -->
+<section id="lagebild" class="chapter gutter" data-ch>
+  <div class="wide">
+    <div class="chapter-head">
+      <div class="kicker"><span class="tag">ausführlich</span><span class="tag">Repo Lagebild · öffentlich</span><span class="tag">62 Commits</span><span class="tag">Vite + TypeScript, GitHub Actions</span></div>
+      <h2>Lagebild</h2>
+      <p class="lead col" style="margin-inline:0">Mein tägliches News-Update als Ersatz für Nachrichtenclips auf TikTok, gebaut fürs iPad: Ein Globus fliegt zu jedem Ort, drei Stimmen besprechen die Meldungen als Gespräch, Zahlen und Termine erscheinen genau bei dem Wort, bei dem sie gesagt werden.</p>
+    </div>
+    <figure class="shot">
+      <img src="bilder/lb-archivbild.jpg" width="1400" height="1049" alt="Lagebild im Querformat: Europa bei Nacht, Österreich rot markiert, daneben ein Archivbild von Kundl und die Karte zur Meldung" loading="lazy">
+      <figcaption><span class="badge-real">SCREENSHOT</span><b>Laufende Folge, iPad quer.</b> Die Kamera ist nach Tirol geflogen. Rechts erscheint ein freies Archivbild aus Wikimedia Commons mit Urheber und Lizenz, unten die Karte zur Meldung, oben der Untertitel. Demo-Folge vom 27.10.2026.</figcaption>
+    </figure>
+    <div class="grid g2">
+      <figure class="shot"><img src="bilder/lb-zahl.jpg" width="1400" height="1049" alt="Israel markiert, Zahl 55,7 Prozent Wahlbeteiligung am Ort" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Die Zahl erscheint am Ort, sobald sie gesprochen wird. Die Zeitmarke kommt aus Whisper.</figcaption></figure>
+      <figure class="shot"><img src="bilder/lb-vergleich.jpg" width="1400" height="1049" alt="Vergleichsbalken der Wahlbeteiligung 2026 gegen 2022" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Vergleich als Balken. Der Code nimmt ihn nur, wenn jeder Wert wörtlich in einem geprüften Fakt steht.</figcaption></figure>
+      <figure class="shot"><img src="bilder/lb-termin.jpg" width="1400" height="1049" alt="Uhr mit 22:00 für die Schließung der Wahllokale" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Termine als Uhr oder Kalenderblatt: „Die Wahllokale schließen um 22 Uhr.“</figcaption></figure>
+      <figure class="shot"><img src="bilder/lb-wallstreet.jpg" width="1400" height="1049" alt="USA gelb markiert, Balken für Nasdaq und weitere Indizes" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Wirtschaft: Flug nach New York, Kursvergleich aus den Fakten der Quelle.</figcaption></figure>
+    </div>
+    <div class="split">
+      <div class="stack">
+        <h3 style="margin-top:0">So entsteht eine Folge</h3>
+        <ul class="list">
+          <li><b>Recherche:</b> 59 RSS-Feeds deutscher und internationaler Medien, GDELT nur für Themen mit zu wenig Treffern.</li>
+          <li><b>Redaktion mit Claude:</b> Auswahl nach meinen Themen, dann Einzelfakten aus dem Volltext. Ein Faktencheck prüft jeden einzelnen Fakt gegen den Artikel.</li>
+          <li><b>Drehbuch:</b> Dialog dreier Rollen. Jede Zeile nennt die Fakten, auf denen sie beruht (A1, A2 …), und wird danach noch einmal geprüft.</li>
+          <li><b>Stimme:</b> VoxCPM2, ein offenes Modell, auf der CPU des GitHub-Servers. Whisper hört jede Zeile nach. Fehlt eine Verneinung, gibt es für den Tag keine Audiodatei.</li>
+          <li><b>Mix und App:</b> Pausen, Lautheit, Musikbett, dann die PWA auf GitHub Pages. Läuft offline und bei gesperrtem iPad weiter.</li>
+        </ul>
+        <p class="muted">Kosten mit Claude Haiku 5.5: geschätzt 5–10 Cent pro Tag.</p>
+        <p class="note" style="margin-top:.4rem"><b>Stand:</b> Die App läuft mit der vertonten Demo-Folge. Der tägliche Lauf um 8 Uhr startet, sobald der Claude-Schlüssel als Secret hinterlegt ist. Bis dahin überspringt die Pipeline das Update mit einer Warnung.</p>
+      </div>
+      <figure class="shot"><img src="bilder/lb-themen.jpg" width="1000" height="1458" alt="Einstellungen: Länge, Ton, Stimme und Gewichtung je Thema" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Einstellungen: Länge 3, 5 oder 8 Minuten, Ton „Assistent“, „Lagezentrum“ oder „Podcast“, und für jedes Thema, wie viel Raum es bekommt.</figcaption></figure>
+    </div>
+    <div class="grid g4">
+      <figure class="shot"><img src="bilder/lb-begruessung.jpg" width="1400" height="1049" alt="Begrüßung mit Globus in der Übersicht" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Der Anfang: „Guten Morgen! Heute ist Dienstag, der 27. Oktober.“ Der Globus zeigt die Übersicht.</figcaption></figure>
+      <figure class="shot"><img src="bilder/lb-start.jpg" width="1000" height="1334" alt="Startbildschirm mit Globus und Liste der fünf Meldungen" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Startbildschirm hochkant: Globus mit Stadtlichtern (NASA Black Marble), darunter die Meldungen des Tages.</figcaption></figure>
+      <figure class="shot"><img src="bilder/lb-frankreich.jpg" width="1400" height="1049" alt="Frankreich markiert, Zahl 28 Schüler pro Klasse" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>„Kurz notiert“ am Ende der Folge: Frankreich deckelt Klassen bei 28 Schülern.</figcaption></figure>
+      <figure class="shot"><img src="bilder/lb-ende.jpg" width="1400" height="1049" alt="Endbildschirm mit allen Meldungen, Kurzfassung und Quellen" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Endbildschirm: jede Meldung mit Kurzfassung, Zahl, Archivbild-Lizenz und verlinkter Quelle.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CORTEX ===================== -->
+<section id="cortex" class="chapter gutter" data-ch>
+  <div class="wide">
+    <div class="chapter-head">
+      <div class="kicker"><span class="tag">ausführlich</span><span class="tag">Repo Interface</span><span class="tag">Phasen 0–7 in 3 Tagen</span><span class="tag">Next.js 16, SQLite</span></div>
+      <h2>Cortex</h2>
+      <p class="lead col" style="margin-inline:0">Ein persönliches Betriebssystem im Browser. Mein Obsidian-Vault ist das Gedächtnis, Cortex zeigt daraus Aufgaben, Ziele, Termine und Projekte, und eine KI beantwortet Fragen dazu, per Text oder Stimme. Jobfinder und Lagebild sind als Module eingebaut.</p>
+    </div>
+    <figure class="shot"><img src="bilder/cx-heute.jpg" width="1440" height="900" alt="Cortex Startseite Heute mit Aufgaben, Zielen, Terminen und KI-Leiste" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span><b>„Heute“:</b> offene Aufgaben, Quartalsziele, Bewerbungen, Termine, rechts das KI-Dock. Abnahme-Screenshot aus <code>docs/screens/</code> mit dem erfundenen Demo-Vault.</figcaption></figure>
+    <div class="grid g2">
+      <figure class="shot"><img src="bilder/cx-graph.jpg" width="1440" height="900" alt="Brain-Graph der verknüpften Notizen" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Brain als Graph: Notizen und ihre Verknüpfungen, live aus dem Vault indiziert.</figcaption></figure>
+      <figure class="shot"><img src="bilder/cx-kidock.jpg" width="1440" height="900" alt="KI-Dock beantwortet Was steht diese Woche an" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>KI-Kern (Phase 4): „Was steht diese Woche an?“ Die KI liest Kalender und Aufgaben über Werkzeuge und verweist auf die Notizen.</figcaption></figure>
+      <figure class="shot"><img src="bilder/cx-buehne.jpg" width="1440" height="900" alt="Bühne mit DAX-Chart über der Startseite" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Bühne (Phase 5): Die KI holt Charts auf den Bildschirm, hier der DAX mit Testdaten.</figcaption></figure>
+      <figure class="shot"><img src="bilder/cx-agenten.jpg" width="1440" height="900" alt="Agenten-Seite mit Job-Board aus dem Jobfinder" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Agenten (Phase 6): Das Job-Board zeigt die Treffer des Jobfinders, Status landet im Vault.</figcaption></figure>
+      <figure class="shot"><img src="bilder/cx-lagebild.jpg" width="1440" height="900" alt="Lagebild-Player in Cortex mit Nachfrage an die KI" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Lagebild als Teil von Cortex. Rechts die Nachfrage „Was steckt dahinter?“, beantwortet nur aus den geprüften Fakten der Meldung.</figcaption></figure>
+      <figure class="shot"><img src="bilder/cx-kalender.jpg" width="1440" height="900" alt="Kalender-Woche mit Fristen und Terminen aus dem Vault" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Kalender (Phase 3): Termine aus der .ics-Datei des Vaults und Fristen aus den Notizen, farbig nach Bereich.</figcaption></figure>
+      <figure class="shot"><img src="bilder/cx-heute-hell.jpg" width="1440" height="900" alt="Cortex Startseite im hellen Modus" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Jede Seite gibt es hell und dunkel, die Gates prüfen beide.</figcaption></figure>
+      <figure class="shot"><img src="bilder/cx-stimme.jpg" width="1440" height="900" alt="Cortex hört zu, Sprachsteuerung mit Latenzanzeige" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Stimme (Phase 7): Push-to-talk, Freisprechen, satzweises Vorlesen, mit Messung der Latenz.</figcaption></figure>
+    </div>
+    <div class="split">
+      <div class="stack">
+        <h3 style="margin-top:0">Was Cortex besonders macht</h3>
+        <ul class="list">
+          <li><b>Der Vault bleibt die Wahrheit.</b> Cortex schreibt nur über eine Funktion, geprüft, atomar und mit Git-Commit in einer eigenen Historie.</li>
+          <li><b>Live:</b> Ändere ich eine Notiz in Obsidian, erscheint die Änderung ohne Neuladen.</li>
+          <li><b>Jede Phase mit Gate:</b> Typprüfung, Lint, Tests, Playwright-Screenshots in hell und dunkel, Desktop und Handy. 94 Abnahme-Screenshots liegen im Repo.</li>
+          <li><b>Eigenes Design System</b> mit Styleguide, Befehlspalette (<kbd>Strg</kbd>+<kbd>K</kbd>) und Barrierefreiheits-Prüfung.</li>
+        </ul>
+      </div>
+      <figure class="shot" style="max-width:20rem;justify-self:center"><img src="bilder/cx-handy.jpg" width="600" height="1022" alt="Cortex auf dem Handy" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Dieselbe Seite auf dem Handy, mit Leiste unten.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== JOBFINDER ===================== -->
+<section id="jobfinder" class="chapter gutter" data-ch>
+  <div class="wide">
+    <div class="chapter-head">
+      <div class="kicker"><span class="tag">ausführlich</span><span class="tag">Repo Jobfinder</span><span class="tag">seit 3.11.</span><span class="tag">Python, GitHub Actions</span></div>
+      <h2>Jobfinder</h2>
+      <p class="lead col" style="margin-inline:0">Ein Job-Agent für Werkstudenten- und Praktikumsstellen in Wien. Jeden Morgen holt er die neuen Stellen der letzten 24 Stunden, Claude bewertet jede gegen meinen Lebenslauf, und nur die guten landen bei mir. Bewerben tue ich mich selbst.</p>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 960 125" role="img" aria-labelledby="jf-t">
+        <title id="jf-t">Ablauf des Jobfinders: holen, vorfiltern, bewerten, melden</title>
+        <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker></defs>
+        <g style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#ar2)"><line x1="215" y1="65" x2="245" y2="65"/><line x1="455" y1="65" x2="485" y2="65"/><line x1="695" y1="65" x2="725" y2="65"/></g>
+        <g style="fill:var(--surface2);stroke:var(--line)"><rect x="10" y="20" width="205" height="90" rx="12"/><rect x="250" y="20" width="205" height="90" rx="12"/><rect x="490" y="20" width="205" height="90" rx="12" style="stroke:var(--accent)"/><rect x="730" y="20" width="215" height="90" rx="12"/></g>
+        <text x="112" y="55" text-anchor="middle" font-weight="700">1 · Holen</text><text x="112" y="78" text-anchor="middle" font-size="12" class="m">LinkedIn, Indeed, Google Jobs</text><text x="112" y="96" text-anchor="middle" font-size="12" class="m">letzte 24 Stunden</text>
+        <text x="352" y="55" text-anchor="middle" font-weight="700">2 · Vorfiltern</text><text x="352" y="78" text-anchor="middle" font-size="12" class="m">Ausschlusswörter, Duplikate,</text><text x="352" y="96" text-anchor="middle" font-size="12" class="m">schon gesehen: keine KI-Kosten</text>
+        <text x="592" y="55" text-anchor="middle" font-weight="700" style="fill:var(--accent)">3 · Claude bewertet</text><text x="592" y="78" text-anchor="middle" font-size="12" class="m">Score 0–10 gegen den Lebenslauf,</text><text x="592" y="96" text-anchor="middle" font-size="12" class="m">Begründung, Skills da / fehlen</text>
+        <text x="837" y="55" text-anchor="middle" font-weight="700">4 · Melden</text><text x="837" y="78" text-anchor="middle" font-size="12" class="m">ab Score 7 als GitHub-Issue,</text><text x="837" y="96" text-anchor="middle" font-size="12" class="m">sonst keine Nachricht</text>
+      </svg>
+    </div>
+    <div class="grid g3">
+      <figure class="shot"><img src="bilder/jf-dashboard.jpg" width="1200" height="1452" alt="Jobfinder-Dashboard mit bewerteten Stellen, Score und Skills" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span><b>Dashboard</b> mit Filtern, Status (gemerkt, beworben …) und Notizen. Die Stellen und Firmen sind erfunden.</figcaption></figure>
+      <figure class="shot"><img src="bilder/jf-mail.jpg" width="900" height="1319" alt="Treffer-Benachrichtigung mit drei Stellen" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span><b>Treffer-Nachricht,</b> erzeugt mit dem echten Code (<code>build_html</code>) und erfundenen Stellen.</figcaption></figure>
+      <figure class="shot"><img src="bilder/jf-mobil.jpg" width="700" height="1518" alt="Jobfinder-Dashboard auf dem Handy" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Am iPad läuft das Dashboard in einem GitHub Codespace, Aktionen mit Token geschützt.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TIKTOK ===================== -->
+<section id="tiktok" class="chapter gutter" data-ch>
+  <div class="wide">
+    <div class="chapter-head">
+      <div class="kicker"><span class="tag">ausführlich</span><span class="tag">Repos TT-Automation + tt-clipping</span><span class="tag">Python, ffmpeg</span></div>
+      <h2>TikTok</h2>
+      <p class="lead col" style="margin-inline:0">Zwei Projekte rund um TikTok. <b>„Sauber getestet“</b> ist ein komplettes Faceless-Business für Putz-Hacks, bei dem Claude alles außer Filmen und Posten übernimmt. <b>TT Clipping</b> ist eine Windows-App, die aus langen GTA-RP-Streams Clipvorschläge macht.</p>
+    </div>
+    <div class="split">
+      <div class="stack">
+        <h3 style="margin-top:0">Sauber getestet</h3>
+        <p>Ich filme nur meine Hände in gelben Handschuhen und spreche ein. Claude plant die Woche, schreibt die Skripte, bewertet Produkte für den TikTok Shop, schneidet, untertitelt, baut Cover und Posting-Pakete und wertet die Zahlen aus.</p>
+        <ul class="list">
+          <li>8 Strategie-Dokumente: Nische, 30 Hooks, Skripte, 30-Tage-Plan, Rechnung bis 1.000 € am Tag.</li>
+          <li>17 drehfertige Skripte als <code>video.json</code>, eine Schnitt-Pipeline mit Overlays, Wort-für-Wort-Untertiteln und Cover.</li>
+          <li>8 Skills, von <code>tt-woche</code> bis <code>tt-live</code>.</li>
+          <li>Feste Regeln: Werbung kennzeichnen, keine erfundenen Testergebnisse. Die Pipeline verweigert Videos mit Platzhaltern.</li>
+        </ul>
+      </div>
+      <div class="grid g2" style="margin-top:0">
+        <figure class="shot"><img src="bilder/tt-profil-haken.jpg" width="400" height="400" alt="Profilbild Sauber getestet mit Haken" loading="lazy"><figcaption><span class="badge-real">DATEI</span>Profilbild aus <code>marke/</code>.</figcaption></figure>
+        <figure class="shot"><img src="bilder/tt-profil-text.jpg" width="400" height="400" alt="Profilbild Sauber getestet mit Schriftzug" loading="lazy"><figcaption><span class="badge-real">DATEI</span>Variante mit Schriftzug.</figcaption></figure>
+      </div>
+    </div>
+    <div class="strip" aria-label="Bilder aus der Schnitt-Pipeline">
+      <figure class="shot"><img src="bilder/tt-vorschau-1.jpg" width="540" height="960" alt="Vorschau S01 Hook" loading="lazy"><figcaption><span class="badge-real">RENDER</span>Vorschau S01, Sekunde 1: Hook „Kalk weg ohne Schrubben“.</figcaption></figure>
+      <figure class="shot"><img src="bilder/tt-vorschau-18.jpg" width="540" height="960" alt="Vorschau S01 Anleitung" loading="lazy"><figcaption><span class="badge-real">RENDER</span>Sekunde 18: Text-Box, Drehanweisung und Untertitel Wort für Wort.</figcaption></figure>
+      <figure class="shot"><img src="bilder/tt-vorschau-45.jpg" width="540" height="960" alt="Vorschau S01 Tipp" loading="lazy"><figcaption><span class="badge-real">RENDER</span>Sekunde 45. Die Vorschau zeigt vor dem Dreh, welcher Clip wie lang sein muss.</figcaption></figure>
+      <figure class="shot"><img src="bilder/tt-vorschau-62.jpg" width="540" height="960" alt="Vorschau S01 Schluss" loading="lazy"><figcaption><span class="badge-real">RENDER</span>Sekunde 62. Gesamtlänge 80 Sekunden, also über 60 für das Creator-Programm.</figcaption></figure>
+      <figure class="shot"><img src="bilder/tt-selbsttest.jpg" width="540" height="960" alt="Selbsttest mit künstlichem Testbild" loading="lazy"><figcaption><span class="badge-real">RENDER</span>Selbsttest mit künstlichen Clips: Format, Länge, Ton, Cover, Untertitel und Posting-Paket werden geprüft.</figcaption></figure>
+      <figure class="shot"><img src="bilder/tt-karussell-01.jpg" width="540" height="960" alt="Foto-Karussell Folie 1" loading="lazy"><figcaption><span class="badge-real">RENDER</span>Foto-Karussell F01 für den Shop, Folie 1.</figcaption></figure>
+      <figure class="shot"><img src="bilder/tt-karussell-02.jpg" width="540" height="960" alt="Foto-Karussell Folie 2" loading="lazy"><figcaption><span class="badge-real">RENDER</span>Folie 2. Fehlende Fotos werden als Platzhalter mit Anweisung gerendert.</figcaption></figure>
+      <figure class="shot"><img src="bilder/tt-karussell-04.jpg" width="540" height="960" alt="Foto-Karussell Folie 4 mit Platzhalter" loading="lazy"><figcaption><span class="badge-real">RENDER</span>Folie 4: „[eigener Messwert]“ bleibt stehen, bis ich echt gemessen habe.</figcaption></figure>
+    </div>
+    <p class="muted" style="font-size:.85rem">Alle Bilder heute mit <code>tt.py vorschau S01</code>, <code>selbsttest.py</code> und <code>tt.py karussell F01</code> gerendert. Echtes Rohmaterial ist noch nicht gedreht, daher dunkle Platzhalter statt Videobild.</p>
+    <div class="card" style="margin-top:2rem">
+      <span class="tag">tt-clipping · Phase 2b</span>
+      <h3>TT Clipping</h3>
+      <p>Lokale Windows-App: Sie nimmt freigegebene GTA-RP-VODs, transkribiert sie, bewertet 30 Zeitfenster nach festen Kriterien und schlägt die besten Momente als Clips vor. Nach meiner Prüfung exportiert sie 9:16-MP4s mit Untertiteln. Zeiten in ganzzahligen Millisekunden, jede Version eines Artefakts wird neu gespeichert statt überschrieben, Testmedien werden in den Tests synthetisch erzeugt. Stand 11.11.: 107 Tests grün, Ranking ohne API umgesetzt. Die blinde Qualitätsbewertung der Vorschläge steht noch aus.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== UNI-FINDER ===================== -->
+<section id="uni-finder" class="chapter gutter" data-ch>
+  <div class="wide">
+    <div class="chapter-head">
+      <div class="kicker"><span class="tag">ausführlich</span><span class="tag">Repo Webapp · live</span><span class="tag">HTML, CSS, JavaScript ohne Build</span></div>
+      <h2>Auslandsuni-Finder</h2>
+      <p class="lead col" style="margin-inline:0">Ein inoffizieller Wahl-O-Mat für das Austauschsemester an der WU Wien. 16 Fragen zu Stadt, Klima, Kosten, Nachtleben und Karriere, danach alle 196 Partneruniversitäten nach Übereinstimmung gerankt, mit Begründung und Quellen. Live unter <a href="https://auslandsuni-finder.vercel.app" target="_blank" rel="noopener">auslandsuni-finder.vercel.app</a>.</p>
+    </div>
+    <div class="strip" style="grid-auto-columns:minmax(12rem,15rem)">
+      <figure class="shot"><img src="bilder/uni-start.jpg" width="700" height="1174" alt="Startseite des Auslandsuni-Finders" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Start: 196 Partnerunis, 16 Fragen, 3 Minuten.</figcaption></figure>
+      <figure class="shot"><img src="bilder/uni-frage.jpg" width="700" height="1174" alt="Frage mit fünf Antwortstufen" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Fragen wie beim Wahl-O-Mat, mit „Besonders wichtig“.</figcaption></figure>
+      <figure class="shot"><img src="bilder/uni-ranking.jpg" width="700" height="1174" alt="Ranking mit Match-Prozent" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Ranking mit Flugstrecke ab Wien, Plätzen und Stipendium.</figcaption></figure>
+      <figure class="shot"><img src="bilder/uni-vergleich.jpg" width="700" height="1174" alt="Vergleich von drei Universitäten" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Bis zu drei Unis nebeneinander vergleichen.</figcaption></figure>
+      <figure class="shot"><img src="bilder/uni-dunkel.jpg" width="700" height="1174" alt="Ranking im dunklen Modus" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Dunkelmodus nach Apples Gestaltungsregeln.</figcaption></figure>
+      <figure class="shot"><img src="bilder/uni-wrapped.jpg" width="720" height="1261" alt="Wrapped Story-Bild mit Top 7" loading="lazy"><figcaption><span class="badge-real">ERZEUGT</span>„Wrapped“: Top 7 als Story-Bild zum Teilen. Foto: Ramir Borja, CC BY-SA 3.0, Wikimedia Commons.</figcaption></figure>
+    </div>
+    <p class="muted col" style="margin-inline:0">Kein Login, keine Datenbank: Die Antworten bleiben im Browser, der Teilen-Link enthält nie den Notenschnitt. Die Daten stehen in drei JSON-Dateien, die man ohne Programmierkenntnisse pflegen kann.</p>
+  </div>
+</section>
+
+<!-- ===================== WEITERE ===================== -->
+<section id="weitere" class="chapter gutter" data-ch>
+  <div class="wide">
+    <div class="chapter-head">
+      <div class="kicker"><span class="tag">kurz</span></div>
+      <h2>Weitere Projekte</h2>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">KI-Agenten-Portfolio · 27.–28.10.</span>
+        <h3>Lead-Qualifizierung und Telefonassistent</h3>
+        <p>Zwei Praxisprojekte mit der Claude API für kleine Firmen. Jedes beginnt mit dem Geschäftsproblem und endet mit einer Messung. Lead-Qualifizierung: Opus und Sonnet 40/40, Haiku 38/40. Telefonassistent mit Terminbuchung über Werkzeuge: alle drei Modelle 15/15.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Polymarket-Agenten · seit 6.11.</span>
+        <h3>Forschung zu Prognosemärkten</h3>
+        <p>Profitable Bots aus öffentlichen Daten rekonstruieren und falsch bepreiste Märkte finden, nur lesend und auf Papier. Acht Agenten, darunter ein „Skeptiker“, der jedes Ergebnis prüft. Erster Befund: Zwei Endpunkte des Vergleichswerkzeugs sind abgeschaltet (HTTP 410).</p>
+      </div>
+      <div class="card">
+        <span class="tag">Posteingang-Demo · Phase 1 von 6</span>
+        <h3>Posteingangs-Assistent</h3>
+        <p>Demo für eine erfundene Hausverwaltung in Wien: Mieter-Mails nach Kategorie und Dringlichkeit sortieren, Notfälle rot nach oben, Antwortentwürfe zum Freigeben. Testdaten mit geprüften Labels sind fertig, der Klassifizierer folgt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== QUELLEN ===================== -->
+<section id="quellen" class="chapter gutter" data-ch>
+  <div class="col">
+    <h2 style="font-size:2rem">Quellen</h2>
+    <p class="muted" style="margin-top:.8rem">Jede Zahl stammt aus einer Datei in den Repos (Stand 20.11.2026). Screenshots wurden am 20.11. in einer Cloud-Sitzung mit Playwright aufgenommen, mit Demo-Daten oder erfundenen Daten. „Schema“ heißt nachgezeichnet, nicht fotografiert.</p>
+    <dl class="sources">
+      <dt>Überblick</dt><dd>Commit-Zahlen und Zeiträume aus <code>git log</code> aller zehn Repos.</dd>
+      <dt>Big Boy (little-boy)</dt><dd><code>README.md</code>, <code>ausbau-status.json</code>, <code>entscheidungen.md</code>, <code>evidence/A03…A09</code>, <code>quellen/rollen/*.md</code>, <code>regeln/grundregeln-v001.md</code>, <code>training/ergebnisse.jsonl</code>, <code>lernen/kandidaten/</code>, <code>werkzeuge/wezterm/team.lua</code>.</dd>
+      <dt>FAT Man (fat-man)</dt><dd>Git-Tags <code>little-boy</code> und <code>fat-man-start</code>, Branch <code>claude/fat-man-big-boy-backup-fkl4j6</code> mit <code>BACKUP-STAND-2026-11-19.md</code> und <code>sicherung-pc.ps1</code>.</dd>
+      <dt>Lagebild</dt><dd><code>CLAUDE.md</code>, <code>README.md</code>; Screenshots der Demo-Folge vom 27.10. (<code>vite build</code> + <code>vite preview</code>).</dd>
+      <dt>Cortex (Interface)</dt><dd><code>README.md</code> und Abnahme-Screenshots aus <code>docs/screens/</code> im Branch <code>lagebild-app</code>.</dd>
+      <dt>Jobfinder</dt><dd><code>README.md</code>; Dashboard mit erfundener Demo-Datenbank, Nachricht aus <code>src/notify.py</code>.</dd>
+      <dt>TikTok</dt><dd><code>TT-Automation/README.md</code>, <code>CLAUDE.md</code>, Renders aus <code>tools/ttvideo/</code>; <code>tt-clipping/PROJECT_STATE.md</code>.</dd>
+      <dt>Auslandsuni-Finder (Webapp)</dt><dd><code>README.md</code>; Screenshots lokal mit den Daten aus <code>daten/</code>.</dd>
+      <dt>Weitere</dt><dd><code>ki-agenten-portfolio/README.md</code>, <code>polymarket-agenten/docs/PROGRESS.md</code>, <code>Posteingang-demo/README.md</code>.</dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="gutter"><div class="wide">Werkschau Herbst 2026 · gebaut mit Claude Code · alle Personen-, Firmen- und Stellendaten in den Bildern sind erfunden.</div></footer>
+
+<dialog class="lb" id="lb" aria-label="Bild vergrößert">
+  <button type="button" id="lb-close" aria-label="Schließen">✕</button>
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+</dialog>
+
+<script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, text) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  // Zeitleiste aller Projekte (Tag 0 = 27.10.2026)
+  var tl = document.getElementById('timeline');
+  var start = Date.UTC(2026, 9, 27), days = 25;
+  var P = [
+    ['KI-Agenten-Portfolio', '2026-10-27', '2026-10-28'],
+    ['Lagebild', '2026-10-28', '2026-11-06'],
+    ['TT-Automation', '2026-10-29', '2026-10-30'],
+    ['Auslandsuni-Finder', '2026-10-31', '2026-10-31'],
+    ['Jobfinder', '2026-11-03', '2026-11-20'],
+    ['Cortex', '2026-11-04', '2026-11-06'],
+    ['Posteingang-Demo', '2026-11-04', '2026-11-04'],
+    ['Polymarket-Agenten', '2026-11-06', '2026-11-06'],
+    ['TT Clipping', '2026-11-11', '2026-11-11'],
+    ['Big Boy', '2026-11-14', '2026-11-18', 1],
+    ['FAT Man', '2026-11-18', '2026-11-19', 1]
+  ];
+  var x0 = 190, x1 = 985, dw = (x1 - x0) / days, rowH = 31, y0 = 34;
+  function dx(s) { var p = s.split('-'); return (Date.UTC(+p[0], +p[1] - 1, +p[2]) - start) / 864e5; }
+  for (var d = 0; d <= days; d += 3) {
+    var x = x0 + d * dw, dt = new Date(start + d * 864e5);
+    tl.appendChild(el('line', { x1: x, y1: 22, x2: x, y2: y0 + P.length * rowH, style: 'stroke:var(--line)' }));
+    tl.appendChild(el('text', { x: x, y: 14, 'text-anchor': 'middle', 'font-size': 12, 'class': 'm' }, dt.getUTCDate() + '.' + (dt.getUTCMonth() + 1) + '.'));
+  }
+  P.forEach(function (p, i) {
+    var y = y0 + i * rowH, a = dx(p[1]), b = dx(p[2]) + 1, hot = p[3];
+    tl.appendChild(el('text', { x: x0 - 12, y: y + 17, 'text-anchor': 'end', 'font-size': 13, 'font-weight': hot ? 700 : 500, style: hot ? 'fill:var(--accent)' : '' }, p[0]));
+    tl.appendChild(el('rect', { x: x0 + a * dw + 1, y: y + 5, width: Math.max((b - a) * dw - 2, 6), height: 18, rx: 5, style: hot ? 'fill:var(--accent)' : 'fill:var(--muted);opacity:.55' }));
+  });
+  tl.setAttribute('viewBox', '0 0 1000 ' + (y0 + P.length * rowH + 6));
+
+  // Verbrauch A09
+  var u = document.getElementById('usage');
+  var pts = [['13:00', 12, 62], ['13:13', 18, 63], ['14:11', 19, 63], ['14:15', 28, 64], ['14:20', 34, 65], ['14:26', 47, 67], ['14:28', 51, 68]];
+  function tmin(t) { var p = t.split(':'); return +p[0] * 60 + +p[1]; }
+  var L = 40, R = 400, T = 12, B = 180, tA = tmin('13:00'), tB = tmin('14:28');
+  function X(t) { return L + (tmin(t) - tA) / (tB - tA) * (R - L); }
+  function Y(v) { return B - v / 100 * (B - T); }
+  [0, 25, 50, 75, 100].forEach(function (v) {
+    u.appendChild(el('line', { x1: L, y1: Y(v), x2: R, y2: Y(v), style: 'stroke:var(--line)' }));
+    u.appendChild(el('text', { x: L - 8, y: Y(v) + 4, 'text-anchor': 'end' }, v + ' %'));
+  });
+  u.appendChild(el('line', { x1: L, y1: Y(70), x2: R, y2: Y(70), style: 'stroke:var(--bad);stroke-dasharray:4 4' }));
+  u.appendChild(el('text', { x: R, y: Y(70) - 6, 'text-anchor': 'end', style: 'fill:var(--bad)' }, 'Stopp neuer Aufträge bei 70 %'));
+  ['13:00', '13:30', '14:00', '14:28'].forEach(function (t) { u.appendChild(el('text', { x: X(t), y: B + 18, 'text-anchor': 'middle' }, t)); });
+  function line(idx, color, label) {
+    var d = pts.map(function (p, i) { return (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[idx]).toFixed(1); }).join(' ');
+    u.appendChild(el('path', { d: d, style: 'fill:none;stroke-width:2.5;stroke:' + color }));
+    pts.forEach(function (p) { u.appendChild(el('circle', { cx: X(p[0]), cy: Y(p[idx]), r: 3.2, style: 'fill:' + color })); });
+    var last = pts[pts.length - 1];
+    u.appendChild(el('text', { x: X(last[0]) - 6, y: Y(last[idx]) - 9, 'text-anchor': 'end', style: 'fill:' + color + ';font-weight:600' }, label + ' ' + last[idx] + ' %'));
+  }
+  line(2, 'var(--task)', 'Woche');
+  line(1, 'var(--accent)', '5-h-Fenster');
+
+  // Training Taskmanager
+  var tr = document.getElementById('training');
+  var rows = [['T2', 6, 3, 6], ['T2.2', 12, 5, 14]];
+  var lx = 70, rx = 400, bh = 18;
+  rows.forEach(function (r, i) {
+    var y = 18 + i * 76;
+    tr.appendChild(el('text', { x: 0, y: y + 30, style: 'fill:var(--fg);font-weight:600' }, r[0]));
+    [[r[1], 'mit Rolle', 'var(--accent)'], [r[2], 'ohne Rolle', 'var(--muted)']].forEach(function (b, j) {
+      var yy = y + j * (bh + 6), w = b[0] / r[3] * (rx - lx);
+      tr.appendChild(el('rect', { x: lx, y: yy, width: rx - lx, height: bh, rx: 4, style: 'fill:var(--surface2)' }));
+      tr.appendChild(el('rect', { x: lx, y: yy, width: w, height: bh, rx: 4, style: 'fill:' + b[2] }));
+      tr.appendChild(el('text', { x: lx + 8, y: yy + 13, style: 'fill:' + (j ? 'var(--bg)' : 'var(--accent-ink)') + ';font-weight:600' }, b[1] + ' · ' + b[0] + '/' + r[3]));
+    });
+  });
+
+  // Kapitel-Navigation per Tastatur und aktive Markierung
+  var chs = Array.prototype.slice.call(document.querySelectorAll('[data-ch]'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  function current() {
+    var y = window.scrollY + 120, idx = 0;
+    chs.forEach(function (c, i) { if (c.offsetTop <= y) idx = i; });
+    return idx;
+  }
+  function mark() {
+    var id = chs[current()].id;
+    links.forEach(function (a) {
+      var on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('is-active', on);
+      if (on && a.scrollIntoView && document.activeElement !== a) {
+        var nav = a.parentElement, r = a.getBoundingClientRect(), n = nav.getBoundingClientRect();
+        if (r.left < n.left || r.right > n.right) nav.scrollLeft += r.left - n.left - 24;
+      }
+    });
+  }
+  window.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+  mark();
+  document.addEventListener('keydown', function (e) {
+    if (document.getElementById('lb').open) return;
+    if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    var i = current();
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); chs[Math.min(i + 1, chs.length - 1)].scrollIntoView(); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); chs[Math.max(i - 1, 0)].scrollIntoView(); }
+  });
+
+  // Bild gross anzeigen
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+  document.querySelectorAll('.shot img').forEach(function (img) {
+    img.tabIndex = 0;
+    function open() {
+      lbImg.src = img.src; lbImg.alt = img.alt;
+      var cap = img.closest('figure').querySelector('figcaption');
+      lbCap.textContent = cap ? cap.textContent : '';
+      if (lb.showModal) lb.showModal();
+    }
+    img.addEventListener('click', open);
+    img.addEventListener('keydown', function (e) { if (e.key === 'Enter') open(); });
+  });
+  document.getElementById('lb-close').addEventListener('click', function () { lb.close(); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+})();
+</script>
