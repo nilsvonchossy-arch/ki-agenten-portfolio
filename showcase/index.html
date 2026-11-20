@@ -158,7 +158,7 @@ figure { margin: 0; }
 .diagram svg { display: block; min-width: 46rem; width: 100%; height: auto; }
 .diagram text { font-family: var(--f-body); fill: var(--fg); }
 .diagram .m { fill: var(--muted); }
-.diagram .mono { font-family: var(--f-mono); }
+.diagram .mono { font-family: var(--f-mono); font-size: 11px; }
 .chartbox { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 1.1rem 1.2rem 1rem; }
 .chartbox h4 { margin: 0 0 .2rem; font: 650 1rem/1.3 var(--f-display); }
 .chartbox .sub { color: var(--muted); font-size: .85rem; margin-bottom: .8rem; }
@@ -196,6 +196,10 @@ figure { margin: 0; }
 .kpi b { display: block; font: 750 1.75rem/1.1 var(--f-display); font-variant-numeric: tabular-nums; color: var(--fg); }
 .kpi span { font-size: .85rem; color: var(--muted); line-height: 1.35; display: block; margin-top: .25rem; }
 
+.codecard { margin: 0; font: 400 .82rem/1.6 var(--f-mono); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem; overflow-x: auto; white-space: pre; color: var(--muted); }
+.codecard b { color: var(--fg); font-weight: 600; }
+.codecard .k { color: var(--accent); }
+.codecard .c { color: var(--faint); }
 .list { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; gap: .55rem; }
 .list li { padding-left: 1.3rem; position: relative; }
 .list li::before { content: ""; position: absolute; left: .2rem; top: .7em; width: .45rem; height: 2px; background: var(--accent); }
@@ -241,8 +245,9 @@ dialog.lb button { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12
     <a href="#start">Überblick</a>
     <a href="#big-boy" class="main-act">Big Boy</a>
     <a href="#fat-man" class="main-act">FAT Man</a>
-    <a href="#lagebild">Lagebild</a>
+    <a href="#gehirn">Gehirn</a>
     <a href="#cortex">Cortex</a>
+    <a href="#lagebild">Lagebild</a>
     <a href="#jobfinder">Jobfinder</a>
     <a href="#tiktok">TikTok</a>
     <a href="#uni-finder">Uni-Finder</a>
@@ -256,7 +261,7 @@ dialog.lb button { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12
   <div class="wide">
     <p class="eyebrow">Werkschau · 27. Oktober bis 20. November 2026</p>
     <h1>Was ich mit <em>Claude Code</em> gebaut habe</h1>
-    <p class="lead">Zehn Projekte in 25 Tagen. Im Mittelpunkt stehen zwei Systeme, mit denen Claude nicht mehr allein arbeitet, sondern als Team: Big Boy und sein Nachfolger FAT Man. Drumherum Apps für meinen Alltag: ein News-Briefing mit Globus und drei Stimmen, ein persönliches Betriebssystem über meinem Notiz-Vault, ein Job-Agent und eine komplette TikTok-Produktion.</p>
+    <p class="lead">Zehn Projekte in 25 Tagen. Im Mittelpunkt stehen zwei Systeme, mit denen Claude nicht mehr allein arbeitet, sondern als Team: Big Boy und sein Nachfolger FAT Man. Drumherum Apps für meinen Alltag: ein News-Briefing mit Globus und drei Stimmen, mein Obsidian-Gehirn mit Cortex als Oberfläche, ein Job-Agent und eine komplette TikTok-Produktion.</p>
     <div class="facts">
       <div><b>10</b><span>Projekte mit Code</span></div>
       <div><b>215</b><span>Commits in den Repos</span></div>
@@ -551,6 +556,225 @@ dialog.lb button { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12
   </div>
 </section>
 
+<!-- ===================== GEHIRN ===================== -->
+<section id="gehirn" class="chapter gutter" data-ch>
+  <div class="wide">
+    <div class="chapter-head">
+      <div class="kicker"><span class="tag">Fundament</span><span class="tag">Obsidian-Vault „Mein Gehirn 4“</span><span class="tag">Version 2.0 seit 15.10.2026</span><span class="tag">327 MB in Dropbox</span></div>
+      <h2>Das Gehirn</h2>
+      <p class="lead col" style="margin-inline:0">Mein zweites Gehirn ist ein Obsidian-Vault, in dem Wissen, eigene Gedanken und der Alltag zusammenkommen: Studium, Lernen, Planung, Projekte, Ideen, Entscheidungen. Claude pflegt es nach festen Regeln mit. Cortex ist die Oberfläche darüber, und Projekte wie die Polymarket-Agenten legen dort ihr Gedächtnis ab.</p>
+    </div>
+
+    <h3 style="margin-top:0">Wie die Teile verbunden sind</h3>
+    <div class="diagram">
+      <svg viewBox="0 0 960 330" role="img" aria-labelledby="gh-t">
+        <title id="gh-t">Datenfluss: Obsidian am iPad, Remotely Save, Dropbox, Claude, Cortex und Projekt-Sitzungen</title>
+        <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker></defs>
+        <g style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#ar3)" marker-start="url(#ar3)">
+          <path d="M200 95 H335"/>
+          <path d="M625 95 H750"/>
+          <path d="M480 150 V205"/>
+          <path d="M625 130 C 690 160, 705 220, 750 245"/>
+        </g>
+        <!-- iPad -->
+        <rect x="20" y="45" width="180" height="100" rx="12" style="fill:var(--surface2);stroke:var(--line)"/>
+        <text x="110" y="82" text-anchor="middle" font-weight="700">Obsidian</text>
+        <text x="110" y="104" text-anchor="middle" class="m" font-size="12">iPad und Handy</text>
+        <text x="110" y="124" text-anchor="middle" class="m" font-size="12">lesen, schreiben, erfassen</text>
+        <text x="275" y="80" text-anchor="middle" class="m" font-size="12">Remotely Save</text>
+        <text x="275" y="118" text-anchor="middle" class="m" font-size="11">beim Start, alle 5 Min.</text>
+        <!-- Dropbox -->
+        <rect x="335" y="40" width="290" height="110" rx="12" style="fill:var(--surface2);stroke:var(--accent)"/>
+        <text x="480" y="74" text-anchor="middle" font-weight="700" style="fill:var(--accent)">Vault in Dropbox</text>
+        <text x="480" y="96" text-anchor="middle" class="m mono" font-size="10.5">/Apps/remotely-save/Mein Gehirn 4</text>
+        <text x="480" y="118" text-anchor="middle" class="m" font-size="12">verbindliche Fassung seit 24.10.</text>
+        <text x="480" y="136" text-anchor="middle" class="m" font-size="12">Markdown-Dateien, Regeln in CLAUDE.md</text>
+        <!-- Claude Chat -->
+        <rect x="750" y="40" width="190" height="110" rx="12" style="fill:var(--surface2);stroke:var(--line)"/>
+        <text x="845" y="74" text-anchor="middle" font-weight="700">Claude-Projekt</text>
+        <text x="845" y="94" text-anchor="middle" font-weight="700">„Gehirn“</text>
+        <text x="845" y="116" text-anchor="middle" class="m" font-size="12">über den Dropbox-Connector,</text>
+        <text x="845" y="134" text-anchor="middle" class="m" font-size="12">18 Befehle wie /heute</text>
+        <!-- Cortex -->
+        <rect x="350" y="205" width="260" height="95" rx="12" style="fill:var(--surface2);stroke:var(--task)"/>
+        <text x="480" y="238" text-anchor="middle" font-weight="700" style="fill:var(--task)">Cortex</text>
+        <text x="480" y="260" text-anchor="middle" class="m" font-size="12">liest live, Index in SQLite</text>
+        <text x="480" y="280" text-anchor="middle" class="m" font-size="12">schreibt nur über writeNote() mit Git</text>
+        <!-- Projekte -->
+        <rect x="750" y="205" width="190" height="95" rx="12" style="fill:var(--surface2);stroke:var(--line)"/>
+        <text x="845" y="238" text-anchor="middle" font-weight="700">Projekt-Sitzungen</text>
+        <text x="845" y="260" text-anchor="middle" class="m" font-size="12">z. B. Polymarket-Agenten:</text>
+        <text x="845" y="280" text-anchor="middle" class="m" font-size="12">Plan und Memory in projekte/</text>
+        <text x="20" y="200" class="m" font-size="12">Schnell erfassen:</text>
+        <text x="20" y="220" class="m mono" font-size="12">00_inbox/ eigene Gedanken</text>
+        <text x="20" y="240" class="m mono" font-size="12">raw/inbox/ Originalquellen</text>
+        <text x="20" y="300" class="m" font-size="11">Nichts läuft im Hintergrund von selbst.</text>
+        <text x="20" y="318" class="m" font-size="11">Jeder Schritt ist ein Auftrag.</text>
+      </svg>
+    </div>
+    <p class="muted" style="font-size:.85rem;margin-top:.6rem"><span class="badge-schema">SCHEMA</span>Aus <code>CLAUDE.md</code> (Abschnitt „Aktueller Arbeitsmodus“), <code>README.md</code> des Vaults und <code>polymarket-agenten/CLAUDE.md</code>.</p>
+
+    <h3>Aufbau: ein Ordner pro Art von Inhalt</h3>
+    <p class="muted col" style="margin-inline:0;margin-top:.5rem">Jeder Ordner hat eine Schreibregel für die KI. Die Ordnernamen sind echt, die Inhalte bleiben privat.</p>
+    <div class="roles" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))">
+      <div class="role" style="--c:var(--accent)"><span class="n">00_inbox/</span><span class="d">Lose Gedanken und Aufgaben, schnell erfasst. /sichten sortiert sie ein.</span><span class="md">erfassen</span></div>
+      <div class="role" style="--c:var(--integ)"><span class="n">raw/</span><span class="d">Originalquellen: PDFs, Folien, Tickets, Bilder.</span><span class="md">nach Erfassung nur lesen</span></div>
+      <div class="role" style="--c:var(--integ)"><span class="n">derived/</span><span class="d">Extraktionen, OCR und Transkripte mit Verweis aufs Original.</span><span class="md">mit Abdeckung</span></div>
+      <div class="role" style="--c:var(--work)"><span class="n">wiki/</span><span class="d">Belegtes Wissen: Quellen, Konzepte, Vergleiche, Themen.</span><span class="md">mit Fundstellen pflegen</span></div>
+      <div class="role" style="--c:var(--impr)"><span class="n">me/</span><span class="d">Eigene Ziele, Werte, Positionen. <code>me/privat/</code> öffnet keine KI.</span><span class="md">nur lesen</span></div>
+      <div class="role" style="--c:var(--task)"><span class="n">denken/ · ideen/</span><span class="d">Offene Fragen und Ideen mit Schwäche und kleinstem Test.</span><span class="md">Autorschaft sichtbar</span></div>
+      <div class="role" style="--c:var(--task)"><span class="n">entscheidungen/</span><span class="d">Optionen, Annahmen, Entscheidung, später der Rückblick.</span><span class="md">D-Nummern</span></div>
+      <div class="role" style="--c:var(--ok)"><span class="n">planung/</span><span class="d">Zentrale Aufgabenliste, Fixtermine, Semester, Tagespläne.</span><span class="md">eine Quelle pro Info</span></div>
+      <div class="role" style="--c:var(--ok)"><span class="n">projekte/ · lernen/</span><span class="d">Vorhaben mit prüfbarem Ergebnis, Lernstand und fällige Wiederholung.</span><span class="md">im Auftrag pflegen</span></div>
+      <div class="role" style="--c:var(--pruef)"><span class="n">outputs/ · chat/</span><span class="d">Auswertungen und das Gesprächsprotokoll pro Tag.</span><span class="md">nie überschreiben</span></div>
+      <div class="role" style="--c:var(--fg)"><span class="n">system/ · templates/</span><span class="d">Regeln, 18 Befehle, Quellenregister, 15 Vorlagen.</span><span class="md">nur auf Auftrag</span></div>
+      <div class="role" style="--c:var(--fg)"><span class="n">tools/</span><span class="d"><code>brain.py check</code> prüft Verweise, <code>brain.py sources</code> neue Quellen.</span><span class="md">Prüfwerkzeug</span></div>
+    </div>
+
+    <div class="split">
+      <div class="stack">
+        <h3 style="margin-top:0">Die Regeln, die es zusammenhalten</h3>
+        <ul class="list">
+          <li><b>Eine verbindliche Ablage pro Information.</b> Aufgabenstatus steht nur in <code>planung/aufgaben.md</code>, Tages- und Wochenpläne verweisen nur auf Aufgaben-IDs.</li>
+          <li><b>Belege mit Fundstelle.</b> Wesentliche Aussagen verlinken auf das Original, nicht auf einen Ordner. Wiederholungen derselben Agenturmeldung zählen nicht als unabhängige Belege.</li>
+          <li><b>Vier Arten von Aussagen getrennt:</b> Quellenaussage, eigene Beobachtung, KI-Schlussfolgerung und Hypothese.</li>
+          <li><b>Nichts erfinden, nichts still entscheiden.</b> Erledigt wird nur nach bestätigtem Ergebnis markiert, Konflikte zwischen Terminen werden nachgefragt.</li>
+          <li><b>Realistisch planen:</b> höchstens drei Tagesprioritäten und mindestens 20 % Puffer.</li>
+          <li><b>Fortlaufende IDs:</b> A Aufgaben, P Projekte, L Lernthemen, F Fragen, E Fehler, I Ideen, D Entscheidungen.</li>
+          <li><b>Alles wird gespeichert.</b> Seit 24.10. landet jedes Gespräch im Projekt „Gehirn“ als Tagesprotokoll im Vault. Speichern heißt aber nicht bestätigen: Vorschläge bleiben Vorschläge.</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <h3 style="margin-top:0">Vom Interesse zur Handlung</h3>
+        <p>Eine Nachricht kann eine offene Frage ergänzen, eine Frage führt zu Recherche, eine Erkenntnis regt eine Idee an, eine ausgewählte Idee wird zum Projekt, ein Projekt verlinkt auf Aufgaben. Jeder Übergang ist eine bewusste Entscheidung, kein Automatismus.</p>
+        <div class="chartbox">
+          <h4>Drei Wege durch die Befehle</h4>
+          <p class="sub">aus <code>system/befehle.md</code></p>
+          <div class="log" style="margin-top:.4rem">
+            <div><time>Material → Verständnis</time><p><code>/ingest</code> → <code>/fragen</code> oder <code>/lernen</code> → eigene Antwort → <code>/fehler</code> oder <code>/wiederholen</code></p></div>
+            <div><time>Idee → Handlung</time><p><code>/idee</code> → <code>/projekt</code> → <code>/aufgaben</code> → <code>/heute</code></p></div>
+            <div><time>Nachricht → Denken</time><p><code>/news</code> → offene Frage → <code>/debatte</code> oder <code>/verbinden</code> → später <code>/rueckblick</code></p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Die 18 Befehle</h3>
+    <div class="kicker" style="display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem">
+      <span class="tag">/sichten</span><span class="tag">/aufgaben</span><span class="tag">/projekt</span><span class="tag">/ingest</span><span class="tag">/fragen</span><span class="tag">/lernen</span><span class="tag">/fehler</span><span class="tag">/wiederholen</span><span class="tag hot">/heute</span><span class="tag">/woche</span><span class="tag">/news</span><span class="tag">/debatte</span><span class="tag">/idee</span><span class="tag">/verbinden</span><span class="tag">/entscheidung</span><span class="tag">/rueckblick</span><span class="tag">/ziele</span><span class="tag">/lint</span>
+    </div>
+
+    <div class="split">
+      <figure class="shot">
+        <pre class="codecard" aria-label="Befehl heute"><span class="c">---</span>
+<span class="k">description:</span> Einen realistischen Tagesplan aus
+  verbindlichen Angaben erstellen
+<span class="c">---</span>
+1. Aufgabenliste, Fixpunkte, Semestertermine,
+   aktuelle Woche und fällige Lernthemen lesen.
+2. Aufgabenfristen von Kurs- und Fixterminen
+   unterscheiden. <b>Konflikte nicht still lösen.</b>
+3. <b>Maximal drei Prioritäten</b> mit Aufgaben-ID und
+   Begründung. <b>Mindestens 20 Prozent Puffer.</b>
+4. Tagesdatei in planung/tage/ aus templates/tag.md
+   erzeugen oder behutsam ergänzen.
+5. Erst eine tatsächliche Abschlussmeldung
+   rechtfertigt erledigt.
+6. Log ergänzen.</pre>
+        <figcaption><span class="badge-real">DATEI</span><b>Befehl <code>/heute</code></b>, gekürzt aus <code>system/befehle/heute.md</code>. Jeder Befehl ist eine Arbeitsanweisung, die Claude liest, wenn ich ihn nenne.</figcaption>
+      </figure>
+      <figure class="shot">
+        <pre class="codecard" aria-label="Vorlage Idee"><span class="c">---</span>
+<span class="k">typ:</span> idee
+<span class="k">id:</span> null
+<span class="k">bereich:</span> []
+<span class="k">ursprung:</span> null
+<span class="k">status:</span> roh
+<span class="c">---</span>
+# Ideentitel
+## Idee in einem Satz
+## Ursprung und Ausgangspunkte
+<span class="c">Nutzeridee, gemeinsame Entwicklung und
+KI-Vorschlag unterscheiden.</span>
+## Warum interessant
+## <b>Größte Schwäche und offene Annahmen</b>
+## <b>Kleinstes Experiment</b>
+<span class="c">Was lässt sich in unter einer Stunde prüfen?</span>
+## Ergebnis
+<span class="c">Erst nach tatsächlichem Test ausfüllen.</span></pre>
+        <figcaption><span class="badge-real">DATEI</span><b>Vorlage für eine Idee</b> aus <code>templates/idee.md</code>. Jede Idee muss ihre größte Schwäche und einen Test unter einer Stunde nennen, bevor sie ein Projekt werden darf.</figcaption>
+      </figure>
+    </div>
+
+    <h3>So sieht das Gehirn in Cortex aus</h3>
+    <p class="muted col" style="margin-inline:0;margin-top:.5rem">Cortex liest dieselben Konventionen: Typ im Frontmatter, Aufgabentabellen, Ziele. Die Bilder zeigen den erfundenen Demo-Vault aus dem Repo, nicht meine echten Notizen.</p>
+    <div class="grid" style="grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);align-items:start">
+      <figure class="shot"><img src="bilder/cx-brain.jpg" width="554" height="900" alt="Brain-Liste: alle Notizen nach Typ gefiltert" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Alle Notizen nach Typ. „Aufräumen“ markiert Notizen, denen Pflichtfelder fehlen.</figcaption></figure>
+      <div class="grid" style="margin-top:0">
+        <figure class="shot"><img src="bilder/cx-todos.jpg" width="1440" height="900" alt="Todos aus den Aufgabentabellen des Vaults" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Todos aus den Aufgaben des Vaults. Abhaken schreibt die Tabelle und legt einen Git-Commit an.</figcaption></figure>
+        <figure class="shot"><img src="bilder/cx-ziele.jpg" width="1440" height="900" alt="Ziele nach Quartal und Jahr mit Fortschritt" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Ziele nach Quartal und Jahr mit Fortschritt.</figcaption></figure>
+      </div>
+    </div>
+
+    <h3>Ehrlich: Wo es hakt, und der Umbauplan</h3>
+    <div class="split">
+      <div class="stack">
+        <p>Am 4.11. hat Claude den Vault selbst geprüft und einen Umbauplan geschrieben (<code>projekte/Gehirn-Umbau-2026-11.md</code>, Status Entwurf). Der wichtigste Befund: Der Dropbox-Connector kann bestehende Dateien nicht bearbeiten, nur neue anlegen. Jede Änderung braucht drei Schritte, die in der Praxis ausbleiben. Deshalb waren die zentralen Dateien (Aufgabenliste, Indizes, Startseite) seit dem 21.10. eingefroren.</p>
+        <ul class="list">
+          <li>Neue Projekte waren aus den Indizes nicht erreichbar.</li>
+          <li>Zwei Regelfassungen: Das Claude-Projekt startete mit einer älteren als der im Vault.</li>
+          <li>Drei Gedächtnisse: Vault, Claude-Erinnerung und ein separates Projekt mit unterschiedlichen Ständen.</li>
+          <li>Das Fazit im Plan: Das Gehirn scheitert eher an zu vielen Pflichtschritten als an der Technik.</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <p><b>Zielbild: unterwegs erfassen, am Laptop pflegen.</b></p>
+        <div class="phases" style="margin-top:0;grid-template-columns:1fr">
+          <div class="ph"><b>Mobil</b><span>Claude-App legt nur neue Dateien an, in <code>00_inbox/</code> und <code>chat/</code>.</span></div>
+          <div class="ph"><b>Laptop</b><span>Claude Code sortiert die Inbox ein, pflegt Aufgaben, Indizes und Log, prüft mit <code>brain.py</code> und committet.</span></div>
+          <div class="ph"><b>GitHub</b><span>Privates Repo als Verlauf und Backup, ohne <code>me/privat/</code> und Bewerbungsunterlagen.</span></div>
+          <div class="ph"><b>Skills</b><span>Aus den 18 Textbefehlen werden echte Skills, zuerst erfassen, integrieren, heute, woche, lint.</span></div>
+          <div class="ph"><b>Agenten</b><span>Lagebild und Jobfinder legen ihre Ergebnisse als neue Notiz in die Inbox.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CORTEX ===================== -->
+<section id="cortex" class="chapter gutter" data-ch>
+  <div class="wide">
+    <div class="chapter-head">
+      <div class="kicker"><span class="tag">ausführlich</span><span class="tag">Repo Interface</span><span class="tag">Phasen 0–7 in 3 Tagen</span><span class="tag">Next.js 16, SQLite</span></div>
+      <h2>Cortex</h2>
+      <p class="lead col" style="margin-inline:0">Ein persönliches Betriebssystem im Browser. Das Gehirn aus dem vorigen Kapitel ist das Gedächtnis, Cortex zeigt daraus Aufgaben, Ziele, Termine und Projekte, und eine KI beantwortet Fragen dazu, per Text oder Stimme. Jobfinder und Lagebild sind als Module eingebaut.</p>
+    </div>
+    <figure class="shot"><img src="bilder/cx-heute.jpg" width="1440" height="900" alt="Cortex Startseite Heute mit Aufgaben, Zielen, Terminen und KI-Leiste" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span><b>„Heute“:</b> offene Aufgaben, Quartalsziele, Bewerbungen, Termine, rechts das KI-Dock. Abnahme-Screenshot aus <code>docs/screens/</code> mit dem erfundenen Demo-Vault.</figcaption></figure>
+    <div class="grid g2">
+      <figure class="shot"><img src="bilder/cx-graph.jpg" width="1440" height="900" alt="Brain-Graph der verknüpften Notizen" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Brain als Graph: Notizen und ihre Verknüpfungen, live aus dem Vault indiziert.</figcaption></figure>
+      <figure class="shot"><img src="bilder/cx-kidock.jpg" width="1440" height="900" alt="KI-Dock beantwortet Was steht diese Woche an" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>KI-Kern (Phase 4): „Was steht diese Woche an?“ Die KI liest Kalender und Aufgaben über Werkzeuge und verweist auf die Notizen.</figcaption></figure>
+      <figure class="shot"><img src="bilder/cx-buehne.jpg" width="1440" height="900" alt="Bühne mit DAX-Chart über der Startseite" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Bühne (Phase 5): Die KI holt Charts auf den Bildschirm, hier der DAX mit Testdaten.</figcaption></figure>
+      <figure class="shot"><img src="bilder/cx-agenten.jpg" width="1440" height="900" alt="Agenten-Seite mit Job-Board aus dem Jobfinder" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Agenten (Phase 6): Das Job-Board zeigt die Treffer des Jobfinders, Status landet im Vault.</figcaption></figure>
+      <figure class="shot"><img src="bilder/cx-lagebild.jpg" width="1440" height="900" alt="Lagebild-Player in Cortex mit Nachfrage an die KI" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Lagebild als Teil von Cortex. Rechts die Nachfrage „Was steckt dahinter?“, beantwortet nur aus den geprüften Fakten der Meldung.</figcaption></figure>
+      <figure class="shot"><img src="bilder/cx-kalender.jpg" width="1440" height="900" alt="Kalender-Woche mit Fristen und Terminen aus dem Vault" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Kalender (Phase 3): Termine aus der .ics-Datei des Vaults und Fristen aus den Notizen, farbig nach Bereich.</figcaption></figure>
+      <figure class="shot"><img src="bilder/cx-heute-hell.jpg" width="1440" height="900" alt="Cortex Startseite im hellen Modus" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Jede Seite gibt es hell und dunkel, die Gates prüfen beide.</figcaption></figure>
+      <figure class="shot"><img src="bilder/cx-stimme.jpg" width="1440" height="900" alt="Cortex hört zu, Sprachsteuerung mit Latenzanzeige" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Stimme (Phase 7): Push-to-talk, Freisprechen, satzweises Vorlesen, mit Messung der Latenz.</figcaption></figure>
+    </div>
+    <div class="split">
+      <div class="stack">
+        <h3 style="margin-top:0">Was Cortex besonders macht</h3>
+        <ul class="list">
+          <li><b>Der Vault bleibt die Wahrheit.</b> Cortex schreibt nur über eine Funktion, geprüft, atomar und mit Git-Commit in einer eigenen Historie.</li>
+          <li><b>Live:</b> Ändere ich eine Notiz in Obsidian, erscheint die Änderung ohne Neuladen.</li>
+          <li><b>Jede Phase mit Gate:</b> Typprüfung, Lint, Tests, Playwright-Screenshots in hell und dunkel, Desktop und Handy. 94 Abnahme-Screenshots liegen im Repo.</li>
+          <li><b>Eigenes Design System</b> mit Styleguide, Befehlspalette (<kbd>Strg</kbd>+<kbd>K</kbd>) und Barrierefreiheits-Prüfung.</li>
+        </ul>
+      </div>
+      <figure class="shot" style="max-width:20rem;justify-self:center"><img src="bilder/cx-handy.jpg" width="600" height="1022" alt="Cortex auf dem Handy" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Dieselbe Seite auf dem Handy, mit Leiste unten.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <!-- ===================== LAGEBILD ===================== -->
 <section id="lagebild" class="chapter gutter" data-ch>
   <div class="wide">
@@ -589,40 +813,6 @@ dialog.lb button { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12
       <figure class="shot"><img src="bilder/lb-start.jpg" width="1000" height="1334" alt="Startbildschirm mit Globus und Liste der fünf Meldungen" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Startbildschirm hochkant: Globus mit Stadtlichtern (NASA Black Marble), darunter die Meldungen des Tages.</figcaption></figure>
       <figure class="shot"><img src="bilder/lb-frankreich.jpg" width="1400" height="1049" alt="Frankreich markiert, Zahl 28 Schüler pro Klasse" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>„Kurz notiert“ am Ende der Folge: Frankreich deckelt Klassen bei 28 Schülern.</figcaption></figure>
       <figure class="shot"><img src="bilder/lb-ende.jpg" width="1400" height="1049" alt="Endbildschirm mit allen Meldungen, Kurzfassung und Quellen" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Endbildschirm: jede Meldung mit Kurzfassung, Zahl, Archivbild-Lizenz und verlinkter Quelle.</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== CORTEX ===================== -->
-<section id="cortex" class="chapter gutter" data-ch>
-  <div class="wide">
-    <div class="chapter-head">
-      <div class="kicker"><span class="tag">ausführlich</span><span class="tag">Repo Interface</span><span class="tag">Phasen 0–7 in 3 Tagen</span><span class="tag">Next.js 16, SQLite</span></div>
-      <h2>Cortex</h2>
-      <p class="lead col" style="margin-inline:0">Ein persönliches Betriebssystem im Browser. Mein Obsidian-Vault ist das Gedächtnis, Cortex zeigt daraus Aufgaben, Ziele, Termine und Projekte, und eine KI beantwortet Fragen dazu, per Text oder Stimme. Jobfinder und Lagebild sind als Module eingebaut.</p>
-    </div>
-    <figure class="shot"><img src="bilder/cx-heute.jpg" width="1440" height="900" alt="Cortex Startseite Heute mit Aufgaben, Zielen, Terminen und KI-Leiste" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span><b>„Heute“:</b> offene Aufgaben, Quartalsziele, Bewerbungen, Termine, rechts das KI-Dock. Abnahme-Screenshot aus <code>docs/screens/</code> mit dem erfundenen Demo-Vault.</figcaption></figure>
-    <div class="grid g2">
-      <figure class="shot"><img src="bilder/cx-graph.jpg" width="1440" height="900" alt="Brain-Graph der verknüpften Notizen" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Brain als Graph: Notizen und ihre Verknüpfungen, live aus dem Vault indiziert.</figcaption></figure>
-      <figure class="shot"><img src="bilder/cx-kidock.jpg" width="1440" height="900" alt="KI-Dock beantwortet Was steht diese Woche an" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>KI-Kern (Phase 4): „Was steht diese Woche an?“ Die KI liest Kalender und Aufgaben über Werkzeuge und verweist auf die Notizen.</figcaption></figure>
-      <figure class="shot"><img src="bilder/cx-buehne.jpg" width="1440" height="900" alt="Bühne mit DAX-Chart über der Startseite" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Bühne (Phase 5): Die KI holt Charts auf den Bildschirm, hier der DAX mit Testdaten.</figcaption></figure>
-      <figure class="shot"><img src="bilder/cx-agenten.jpg" width="1440" height="900" alt="Agenten-Seite mit Job-Board aus dem Jobfinder" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Agenten (Phase 6): Das Job-Board zeigt die Treffer des Jobfinders, Status landet im Vault.</figcaption></figure>
-      <figure class="shot"><img src="bilder/cx-lagebild.jpg" width="1440" height="900" alt="Lagebild-Player in Cortex mit Nachfrage an die KI" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Lagebild als Teil von Cortex. Rechts die Nachfrage „Was steckt dahinter?“, beantwortet nur aus den geprüften Fakten der Meldung.</figcaption></figure>
-      <figure class="shot"><img src="bilder/cx-kalender.jpg" width="1440" height="900" alt="Kalender-Woche mit Fristen und Terminen aus dem Vault" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Kalender (Phase 3): Termine aus der .ics-Datei des Vaults und Fristen aus den Notizen, farbig nach Bereich.</figcaption></figure>
-      <figure class="shot"><img src="bilder/cx-heute-hell.jpg" width="1440" height="900" alt="Cortex Startseite im hellen Modus" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Jede Seite gibt es hell und dunkel, die Gates prüfen beide.</figcaption></figure>
-      <figure class="shot"><img src="bilder/cx-stimme.jpg" width="1440" height="900" alt="Cortex hört zu, Sprachsteuerung mit Latenzanzeige" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Stimme (Phase 7): Push-to-talk, Freisprechen, satzweises Vorlesen, mit Messung der Latenz.</figcaption></figure>
-    </div>
-    <div class="split">
-      <div class="stack">
-        <h3 style="margin-top:0">Was Cortex besonders macht</h3>
-        <ul class="list">
-          <li><b>Der Vault bleibt die Wahrheit.</b> Cortex schreibt nur über eine Funktion, geprüft, atomar und mit Git-Commit in einer eigenen Historie.</li>
-          <li><b>Live:</b> Ändere ich eine Notiz in Obsidian, erscheint die Änderung ohne Neuladen.</li>
-          <li><b>Jede Phase mit Gate:</b> Typprüfung, Lint, Tests, Playwright-Screenshots in hell und dunkel, Desktop und Handy. 94 Abnahme-Screenshots liegen im Repo.</li>
-          <li><b>Eigenes Design System</b> mit Styleguide, Befehlspalette (<kbd>Strg</kbd>+<kbd>K</kbd>) und Barrierefreiheits-Prüfung.</li>
-        </ul>
-      </div>
-      <figure class="shot" style="max-width:20rem;justify-self:center"><img src="bilder/cx-handy.jpg" width="600" height="1022" alt="Cortex auf dem Handy" loading="lazy"><figcaption><span class="badge-real">SCREENSHOT</span>Dieselbe Seite auf dem Handy, mit Leiste unten.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -754,6 +944,7 @@ dialog.lb button { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12
       <dt>Überblick</dt><dd>Commit-Zahlen und Zeiträume aus <code>git log</code> aller zehn Repos.</dd>
       <dt>Big Boy (little-boy)</dt><dd><code>README.md</code>, <code>ausbau-status.json</code>, <code>entscheidungen.md</code>, <code>evidence/A03…A09</code>, <code>quellen/rollen/*.md</code>, <code>regeln/grundregeln-v001.md</code>, <code>training/ergebnisse.jsonl</code>, <code>lernen/kandidaten/</code>, <code>werkzeuge/wezterm/team.lua</code>.</dd>
       <dt>FAT Man (fat-man)</dt><dd>Git-Tags <code>little-boy</code> und <code>fat-man-start</code>, Branch <code>claude/fat-man-big-boy-backup-fkl4j6</code> mit <code>BACKUP-STAND-2026-11-19.md</code> und <code>sicherung-pc.ps1</code>.</dd>
+      <dt>Gehirn</dt><dd>Im Vault gelesen: <code>README.md</code>, <code>CLAUDE.md</code>, <code>system/arbeitsweise.md</code>, <code>system/befehle.md</code>, <code>system/befehle/heute.md</code>, <code>templates/idee.md</code>, <code>projekte/Gehirn-Umbau-2026-11.md</code>, Ordnerliste und Ordnergröße. Keine privaten Notizen.</dd>
       <dt>Lagebild</dt><dd><code>CLAUDE.md</code>, <code>README.md</code>; Screenshots der Demo-Folge vom 27.10. (<code>vite build</code> + <code>vite preview</code>).</dd>
       <dt>Cortex (Interface)</dt><dd><code>README.md</code> und Abnahme-Screenshots aus <code>docs/screens/</code> im Branch <code>lagebild-app</code>.</dd>
       <dt>Jobfinder</dt><dd><code>README.md</code>; Dashboard mit erfundener Demo-Datenbank, Nachricht aus <code>src/notify.py</code>.</dd>
